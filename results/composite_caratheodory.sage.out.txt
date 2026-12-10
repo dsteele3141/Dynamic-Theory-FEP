@@ -1,0 +1,9 @@
+CHECK S1 separable log-factor satisfies kinetic and thermal consistency: OK
+CHECK S2 negative control: coupled factor violates consistency (residuals (a - b)*k*th - (a - b)*k*th2, (a - b)*k*u - (a - b)*k*uu): OK
+CHECK S3 additive form reconstructed exactly by the Lean proof's construction (375 cases): OK
+CHECK S4 Planck-Einstein: T(u) = T_rest sqrt(1-u^2/c^2), same ratio for all bodies; entropy velocity-free: OK
+CHECK S5 only the Planck-Einstein factor vanishes at c (DT T1.2): Ott diverges, Landsberg constant: OK
+CHECK S6 coupled factor: equilibrium consistency holds, temperature-independence fails ((a - b)*k*th - (a - b)*k*th2): OK
+CHECK S7 separable factor satisfies both revised hypotheses: OK
+CHECK S8 covariant integrating factor 1/beta^0 = T0 sqrt(1-u^2/c^2) satisfies temperature-independence: OK
+ALL CHECKS PASSED

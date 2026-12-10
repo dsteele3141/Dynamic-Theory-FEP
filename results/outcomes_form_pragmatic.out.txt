@@ -1,0 +1,28 @@
+CHECK O1 joint-path Gibbs: J - lambda = KL[Q_xy||Ptilde_xy]; at L* = price of not knowing : OK   max identity err 6.7e-16 over 9 (L, rho); at L*, rho=1: KL_xy 0.488304 vs sigma^2 S^2 P/2 0.488304 (err 2.8e-16)
+   lambda = 0.572842, L* = 1.145683, at = -1.445683
+CHECK O2 outcome-path risk KL_y = (Pi/2) E(mu - mut)^2; data processing KL_y <= KL_xy : OK   L=0.6, rho=1: KL_y 0.055092; sampled err 3.34e-04 at Delta=0.005, order 1.00/1.00; min hidden KL 1.37e-01 > 0
+   rho   0.1  L 0.3000 : J-lambda 0.43534 = KL_xy 0.43534 = KL_y 0.29778 + hidden 0.13756
+   rho   0.1  L 1.1457 : J-lambda 0.18878 = KL_xy 0.18878 = KL_y 0.05135 + hidden 0.13743
+   rho   0.1  L 3.0000 : J-lambda 0.40432 = KL_xy 0.40432 = KL_y 0.04717 + hidden 0.35715
+   rho   1.0  L 0.3000 : J-lambda 0.65327 = KL_xy 0.65327 = KL_y 0.09911 + hidden 0.55416
+   rho   1.0  L 1.1457 : J-lambda 0.48830 = KL_xy 0.48830 = KL_y 0.02653 + hidden 0.46178
+   rho   1.0  L 3.0000 : J-lambda 0.63251 = KL_xy 0.63251 = KL_y 0.00924 + hidden 0.62327
+   rho  10.0  L 0.3000 : J-lambda 0.94687 = KL_xy 0.94687 = KL_y 0.00543 + hidden 0.94143
+   rho  10.0  L 1.1457 : J-lambda 0.89184 = KL_xy 0.89184 = KL_y 0.00175 + hidden 0.89009
+   rho  10.0  L 3.0000 : J-lambda 0.93994 = KL_xy 0.93994 = KL_y 0.00062 + hidden 0.93933
+CHECK O3 pragmatic = Amb + Delta*(I + KL_y) + o(Delta); outcomes-form EFE finite part = KL_y : OK   identity pi = I + KL_y err 1.1e-15; sampled finite part err 6.13e-04 at Delta=0.005, order 1.00/1.00; per-sample G identity err 8.9e-16
+   L=0.6, rho=1: pi 0.427107 = I 0.372015 + KL_y 0.055092; lambda 0.572842 (pi != lambda)
+CHECK O3b control: marginal preferences give (Pi/w) E eps, no control cost; minimised as L -> inf : OK   scaling err 0.0e+00; finite part at L = 0.5, 1, 2, 5, 20, 100: 0.3721, 0.3055, 0.2593, 0.2252, 0.2059, 0.2005 (monotone decreasing)
+   rho     P       argmin_L KL_y   L*        excess J (%)   KL_y/KL_xy at L=0.6
+      1e-05  0.0032  1.150944      1.145683    0.0008       0.9965
+      1e-04  0.0100  1.162437      1.145683    0.0082       0.9886
+      1e-03  0.0313  1.199971      1.145683    0.0812       0.9614
+      1e-02  0.0970  1.330660      1.145683    0.7761       0.8621
+      1e-01  0.2876  1.867254      1.145683    6.5248       0.5439
+      1e+00  0.7440  4.946355      1.145683   35.9095       0.1032
+      1e+01  1.3589  29.999999      1.145683   86.6065       0.0036
+      1e+02  1.6228  29.999999      1.145683   11.0448       0.0000
+CHECK O4 ranking: outcomes-form optimum vs physical L*; rho->0 and rho->inf limits : OK   KL_y/KL_xy monotone: 0.9965 at rho=1e-5 -> 4.8e-05 at rho=100; argmin_L KL_y 1.1509 at rho=1e-5 (L* 1.1457), 4.9464 at rho=1 (over-controls)
+CHECK O5 policy-dependent precision: pragmatic rate has no continuum limit : OK   pragmatic-rate difference v=1 vs v=4: self-consistent 4.15, 45.40, 457.73; fixed 1.51, 15.02, 150.02 at Delta 0.1/0.01/0.001 (both ~1/Delta)
+CHECK O6 Monte Carlo of (x, mu, mut) at L* : OK   E(mu-mut)^2 0.05348 vs 0.05305; E(x-mu)^2 0.75576 vs P 0.74403; E x^2 0.95093 vs 0.93549 (max rel 0.017)
+ALL CHECKS PASSED  (12.8 s)

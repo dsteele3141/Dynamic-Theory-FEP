@@ -1,0 +1,7 @@
+R1 F=1.0, kT=0.25: mean 0.9929 (a/GF 1.0000), var 0.4836 (mu^3/lam 0.5000), KS p = 0.586
+R1 F=2.0, kT=0.25: mean 0.4967 (a/GF 0.5000), var 0.0617 (mu^3/lam 0.0625), KS p = 0.158
+R1 F=1.0, kT=0.1: mean 0.9937 (a/GF 1.0000), var 0.2004 (mu^3/lam 0.2000), KS p = 0.178
+CHECK R1 (constant-force Langevin first passage = inverse Gaussian, mean a/(Gamma F), shape a^2/(2 Gamma kT)) : OK
+R2 control (leak k=1.5): moment-matched inverse Gaussian KS p = 6.40e-08
+CHECK R2 (a leaky accumulator is not inverse Gaussian) : OK
+ALL CHECKS PASSED

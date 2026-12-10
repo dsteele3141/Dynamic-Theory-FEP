@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Dynamic-Theory-FEP: code for 'Recovery of the free energy principle from physics'"
+authors:
+  - family-names: Steele
+    given-names: Douglas
+    orcid: "https://orcid.org/0000-0002-9822-8753"
+repository-code: "https://github.com/dsteele3141/Dynamic-Theory-FEP"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Recovery of the free energy principle from physics"
+  authors:
+    - family-names: Steele
+      given-names: Douglas
+      orcid: "https://orcid.org/0000-0002-9822-8753"
+  year: 2026
+  notes: "Manuscript."

@@ -1,0 +1,7 @@
+CHECK C1 Q = 0: |Q| max 6.2e-15 / 1.1e-14, Sigma = kT H^-1 (err 2.7e-15), kT F - (G - F_eq) max 1.1e-14 over 200 q at kT = 1 and 2.7, kT F = kT KL(q||p_eq) (err 1.4e-14): OK
+CHECK C2 general drive: Q antisymmetric (err 1.1e-14), |Q| = 0.30, sigma = 0.042, Sigma != kT H^-1 (diff 0.28); kT F - (G - F_eq) varies over q (sd 0.467, range -2.06..2.08) = kT E_q[Delta] (err 5.1e-15): OK
+CHECK C3 Boltzmann-preserving circulation: sigma = 3.959 > 0, Q = kT Q0 (err 4.4e-15), Sigma = kT H^-1 (err 2.4e-15), kT F - (G - F_eq) max 1.6e-14: Gibbs exact far from equilibrium: OK
+CHECK C4 correspondence: eps=1e-01: Gibbs defect 1.40e-02, sigma 4.23e-04; eps=1e-02: Gibbs defect 1.41e-03, sigma 4.24e-06; eps=1e-03: Gibbs defect 1.41e-04, sigma 4.24e-08 (defect ~ eps, sigma ~ eps^2): OK
+CHECK C5 Lyapunov: F[q_t] = KL(q_t||p_ss) decreases monotonically (60 trajectories, 3 cases); C2 Gibbs excess KL(q_t||p_eq) from q0 = p_eq rises 0 -> 0.021 (not a Lyapunov function when Delta is not constant): OK
+CHECK C6 blanket surprisal: min_q F = I(b) (gap 7.1e-15); kT I(b) = F_clamp(b) - F_eq + const (spread 2.4e-15 for Q = 0, 4.1e-15 for Boltzmann-preserving Q); generic drive spread 0.633 (fails, negative control): OK
+ALL CHECKS PASSED

@@ -1,0 +1,15 @@
+PASS N1: A=0: product Poisson TV=8.0e-15, rel. edge imbalance 5.5e-15, sigma=1.4e-28, circulation=1.1e-14
+N3 focus b=1.5 eps=0.1: A1=4.605 A2=5.011; fixed point [1.     1.4545]; Jacobian eigenvalues [-0.5455+0.9552j -0.5455-0.9552j]
+  Om= 10: boundary mass 2.3e-27; J=(r1..r4) [ 9.     13.3809 13.3809  9.    ]; sigma=108.4933 J1A1+J2A2=108.4933; C_exact=-42.0089 2Q12=-54.6333 (relerr 2.311e-01); Q antisym 1.8e-14; sigma_LNA=4.6252 ratio=4.263e-02; cov exact/LNA diag [0.83526204 0.80106342]
+  Om= 20: boundary mass 7.0e-33; J=(r1..r4) [18.     26.9173 26.9173 18.    ]; sigma=217.7660 J1A1+J2A2=217.7660; C_exact=-92.6165 2Q12=-109.2667 (relerr 1.524e-01); Q antisym 3.6e-14; sigma_LNA=4.6252 ratio=2.124e-02; cov exact/LNA diag [0.89136446 0.86212424]
+  Om= 40: boundary mass 4.7e-44; J=(r1..r4) [36.     54.0014 54.0014 36.    ]; sigma=436.3674 J1A1+J2A2=436.3674; C_exact=-198.3774 2Q12=-218.5333 (relerr 9.223e-02); Q antisym 7.1e-14; sigma_LNA=4.6252 ratio=1.060e-02; cov exact/LNA diag [0.93424568 0.91385868]
+PASS N2: sigma = J1*A1 + J2*A2 exactly; J(r1)=J(r4), J(r2)=J(r3)
+PASS N3: Q12=-109.2667; exact circulation -> 2Q12 (relerr 0.231 -> 0.092); Langevin EP fraction ratio(40)/ratio(10) = 0.249 (1/Om predicts 0.25)
+N4 limit cycle b=3 eps=0.01 Om=30: A1=9.210 A2=10.309; fixed point [1.     2.9802], eigenvalues [0.4552+0.9016j 0.4552-0.9016j]; Lyapunov solution pos-def: False; boundary mass 3.8e-09
+   p(fixed pt)/max p = 7.380e-02; max at n=(np.int64(9), np.int64(108)) (x=0.30, y=3.60); sigma=1191.444 = J1A1+J2A2=1191.444; circulation C=-1679.292
+PASS N4: fixed point unstable, no Gaussian (Laplace) NESS; exact density is a crater around it; sigma = sum J_c A_c
+N5 Om= 15: mass off/on ring 0.924/0.076; fraction f.gradPhi<0: |gradPhi|>0.05 0.648, |gradPhi|>0.3 0.964 (mass 0.159); on-ring mean |cos| 0.869
+N5 Om= 30: mass off/on ring 0.834/0.166; fraction f.gradPhi<0: |gradPhi|>0.05 0.662, |gradPhi|>0.3 1.000 (mass 0.076); on-ring mean |cos| 0.533
+N5 Om= 45: mass off/on ring 0.752/0.248; fraction f.gradPhi<0: |gradPhi|>0.05 0.698, |gradPhi|>0.3 1.000 (mass 0.050); on-ring mean |cos| 0.506
+N5 (report only; pre-specified criterion FAILED at Om=30): fraction by Om {15: np.float64(0.6476273719000066), 30: np.float64(0.6616455151948079), 45: np.float64(0.6983246084440532)}
+ALL PASS/FAIL CHECKS (N1-N4) PASSED; N5 report-only, its pre-specified criterion FAILED (16.5 s)

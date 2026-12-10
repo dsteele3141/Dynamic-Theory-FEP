@@ -1,0 +1,9 @@
+CHECK TL1 friction metric = kT x Fisher information x relaxation time: OK
+CHECK TL2 tau*int zeta kdot^2 = geodesic (constant speed): 0.25000, linear k: 0.35156, exponential k: 0.25993; L^2 = 0.25000 (equality only for the geodesic): OK
+CHECK TL3 exact excess work -> linear-response estimate as tau grows (all protocols): OK
+      geodesic (constant speed)    tau*W_ex = 0.25243, 0.25074, 0.25019, 0.25005   (tau = 5, 20, 80, 320)
+      linear k                     tau*W_ex = 0.31241, 0.33901, 0.34813, 0.35068   (tau = 5, 20, 80, 320)
+      exponential k                tau*W_ex = 0.25669, 0.25917, 0.25974, 0.25988   (tau = 5, 20, 80, 320)
+CHECK TL4 geodesic dissipates least at every slow tau; tau*W_ex(geodesic) -> L^2 = 0.25000: OK
+CHECK N1 fast driving (tau = 0.2): exact/linear-response = 0.473: slow-driving result only: OK
+ALL CHECKS PASSED

@@ -1,0 +1,7 @@
+CHECK E1 path-space Gibbs identity, 6 random time-varying force policies: KL[Q||P~] + Amb = (E eps + KL[Q||P0]) - (-ln Z) + Amb and stacked KL[Q||P0] = Girsanov sum (max err 3.7e-14); Kappen functional >= -ln Z = 5.6983 in every case: OK
+CHECK E2 full actuation (force through the noisy direction): optimal-policy gap J* + ln Z = KL[Q*||P~] (checked both ways) = 5.56e-02, 2.54e-02, 1.22e-02, 5.94e-03 for dt = 0.1, 0.05, 0.025, 0.0125; halving ratios 2.19, 2.09, 2.05 -> 0 at first order (Kappen limit): OK
+CHECK E3 2-D, noise in both directions: force in both -> gap 5.25e-02, 2.21e-02, 1.02e-02, 4.87e-03 (-> 0); force in one only (channel mismatch) -> gap 1.093, 1.023, 0.994, 0.981 (stays finite): exact recovery needs the force to act wherever the thermal noise acts: OK
+CHECK E4 -ln Z: Monte Carlo over 400000 passive paths 5.7022 vs closed form 5.6983: OK
+CHECK E5 expected future VFE (beliefs updated on the future outcomes) = G + I(X;O): 33.0047 = 24.5942 + 8.4105 (I from det formula, H[X] - H[X|O] from Kalman posterior; err 2.1e-14): EFE != expected VFE: OK
+CHECK E6 ambiguity: constant R -> identical across set points (spread 0.0e+00; EFE = KL control); R(x) = R0 + (x +0.5)^2 -> ambiguity minimised at set point -0.70; G-optimal set point 0.38 vs 0.50 without the ambiguity term (pulled towards precise sensing): OK
+ALL CHECKS PASSED

@@ -1,0 +1,6 @@
+CHECK L1 : OK   no leak: path CMI max 2.6e-12 nats (50 driven systems); density blanket fails in all 50 (|precision eta-mu| min 3.9e-03)
+CHECK L2 : OK   small leak: CMI ~ eps^p, p in [1.9982, 2.0001] (50 systems)
+CHECK L3 : OK   CMI rises with eps in all 50; ratio CMI / I(eta;mu) median 4.3e-03, 3.8e-02, 3.6e-01, 8.3e-01 at eps = 0.01, 0.03, 0.1, 0.3 (not monotone in 3 of 50: the leak can cancel blanket-mediated dependence); CMI rate at eps = 0.1: median 2.9e-03 nats/time
+CHECK L4 : OK   control, direct mu -> s coupling, no leak: CMI min 1.37e-05 nats (> 1e5 x the no-leak floor in all 50)
+CHECK L5 : OK   CMI rate at dt and dt/2 agree to 0.026 (10 systems, eps = 0.1)
+ALL CHECKS PASSED (2528 s)

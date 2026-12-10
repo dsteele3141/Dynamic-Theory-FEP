@@ -1,0 +1,9 @@
+CHECK K1 : OK   slopes var -1.03..-0.98, MI -1.03..-0.97, alpha -1.03..-0.98; max dev. at gamma=1e4: 2.1e-04
+CHECK K2 : OK   fast limit, monotone in kappa: I(mu;eta) 100/100, <F_v> 100/100, sigma_mu 100/100; efficiency I/sigma_mu is largest at the lower end of the scan, kappa* = 0.010..0.013 (median 0.01; near 1: 0%)
+CHECK K2b : OK   finite speed: I(mu;eta) peaks inside the scan in 21/100 driven systems, at kappa* in [15.0, 94.4] (lagged reading of s under circulation); never near 1
+CHECK K3 : OK   argmin_kappa F[q_ens] = 1 to 0.0e+00 in 100 systems; F[q_ens] + ln p(b) = (1/kappa - 1 + ln kappa)/2 to 3.1e-15
+CHECK N1 : OK   single-state, tied precision: argmin kappa = 1.9999..1.9999
+CHECK K4 : OK   kappa = k_m c_m^2/(k_e c_e^2) to 1.9e-14 (100 equilibrium systems)
+CHECK K5 : OK   |Q| = 0.20; entropy per blanket relaxation time at smallest eps 9.7; NESS calibration - 1 = 3.8e-15; fixed-b kappa - 1 by eps [0.01   0.003  0.001  0.0003]: [0.2086 0.0599 0.0197 0.0059] (slope 1.01)
+CHECK N2 : OK   asymmetric internal coupling, slow blanket: kappa = 2.268
+ALL CHECKS PASSED (19 s)

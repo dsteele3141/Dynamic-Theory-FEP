@@ -1,0 +1,17 @@
+CHECK K1 KS log-increment = log-likelihood increment + x-independent constant : OK   max relative x-dependence 4.5e-16 over 200 random (q, dy, dt); constant = -m dy/r + m^2 dt/(2r)
+   n =    64 steps: tilt 5.5e-16   Ito-Euler KS 5.25e-02   no-Ito 0.441
+   n =   256 steps: tilt 1.1e-15   Ito-Euler KS 3.36e-02   no-Ito 0.440
+   n =  1024 steps: tilt 2.0e-15   Ito-Euler KS 1.89e-02   no-Ito 0.440
+   n =  4096 steps: tilt 4.4e-15   Ito-Euler KS 1.33e-02   no-Ito 0.440
+   n =  8192 steps: tilt 6.1e-15   Ito-Euler KS 7.24e-03   no-Ito 0.440
+CHECK K2 static: tilt exact, Ito-Euler KS converges, no-Ito converges to the wrong posterior : OK   tilt <= 6e-15; KS strong order 0.39 (Euler-Maruyama: 1/2), mean of 8 paths; no-Ito L1 plateau 0.440
+   double well, 4 trajectories, T = 10, reference dt = 0.000625; mean L1 distance to the reference:
+   dt       Bayes   Ito-KS  no-Ito | tempered: Bayes_beta  Ito-KS(r/beta)  corrected Ito | Bayes_beta vs exact
+   0.0400   0.0128  0.0512  0.1630 |           0.0089      0.0551          0.0256        | 0.0930
+   0.0200   0.0062  0.0355  0.1613 |           0.0044      0.0548          0.0163        | 0.0960
+   0.0100   0.0030  0.0214  0.1612 |           0.0021      0.0524          0.0104        | 0.0976
+   0.0050   0.0015  0.0158  0.1612 |           0.0010      0.0546          0.0073        | 0.0983
+   0.0025   0.0007  0.0115  0.1611 |           0.0005      0.0529          0.0055        | 0.0988
+CHECK K3 discrete Bayes and Ito-Euler KS converge to one continuum filter; no-Ito does not : OK   orders: Bayes 1.06, KS 0.55; no-Ito L1 0.163 -> 0.161 (no convergence)
+CHECK K4 tempered F-flow has the corrected Ito limit, not KS(r/beta); it departs from the exact filter : OK   beta 0.632: Bayes_beta order 1.06, corrected Ito order 0.56 (L1 0.0055); naive KS(r/beta) plateau 0.0529; distance from exact filter 0.099; posterior-mean MSE 0.3855 vs exact 0.3876 (4 paths, T = 10)
+ALL CHECKS PASSED  (118.8 s)

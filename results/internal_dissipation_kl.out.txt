@@ -1,0 +1,10 @@
+CHECK R1a push-forward of internal equilibrium = posterior p(eta|b): kappa=1 err 1.1e-16; kappa=0.5 err 0.500, kappa=2 err 0.250 (fail, negative controls): OK
+CHECK R1b kappa=1: KL[eta_hat_* p_mu || p(eta|b)] = KL[p_mu || p_eq(mu|b)] = entropy produced on relaxation (Fokker-Planck integral), 80 ensembles at kT = 1, 3.1, max err 1.1e-14: OK
+CHECK R1c entropy produced by thermally broadened internal state / KL_FEP(mu0, b) = kappa: kappa=1 -> 1.00000000; kappa=0.5 -> 0.500000; kappa=2 -> 2.000000 (equality only at kappa = 1): OK
+CHECK R1d Boltzmann-preserving circulation: sigma = 5.038 > 0, Lambda_eta,mu = 3.4e-16 (density blanket holds), posterior slope/variance and alpha unchanged (err 3.9e-16): R1a-c carry over: OK
+CHECK R2a driven blanket (|Q| = 0.73): qdot = 1.4639 = (kT/tau)(2 kappa <KL> - 1) + lag (err 8.9e-16); kappa = 0.758, <KL_FEP> = 0.9154 > floor 0.6596; FEP bound 1.1635 + lag 0.3004 = qdot: OK
+CHECK R2b Monte Carlo (4000 trajectories): qdot 1.4690 vs analytic 1.4639; <KL_FEP> 0.9191 vs 0.9154: OK
+CHECK R2c information bound: nostalgia rate l = 0.8384, qdot = 1.4639 >= kT l (Still / Horowitz-Esposito); FEP bound 1.1635; tighter: FEP: OK
+CHECK R2d reciprocal equilibrium control: qdot = 1.8e-15, <KL_FEP> = floor (err 1.7e-16): OK
+CHECK R2e sweep 2000 sets: qdot >= FEP bound and >= kT l everywhere; FEP bound tighter in 100%; median fraction of qdot captured: FEP 0.63, information 0.33: OK
+ALL CHECKS PASSED

@@ -1,0 +1,15 @@
+CHECK B1 full information: min cost rate J = E eps + KL rate = 0.572842 = path free energy rate lambda = sigma^2 S/2 = 0.572842; lambda from the tilted generator's ground state on a grid 0.572837: OK
+CHECK B2 partial information, policy u = -L mu: argmin L = sigma^2 S = 1.145683 for every rho (certainty equivalence); min J = lambda + sigma^2 S^2 P/2 exactly:
+    rho = 0.0001  P = 0.0100  argmin L = 1.145683  min J = 0.579385  formula 0.579385  excess over lambda 0.0065
+    rho = 0.1     P = 0.2876  argmin L = 1.145683  min J = 0.761623  formula 0.761623  excess over lambda 0.1888
+    rho = 1       P = 0.7440  argmin L = 1.145683  min J = 1.061145  formula 1.061145  excess over lambda 0.4883
+    rho = 10      P = 1.3589  argmin L = 1.145683  min J = 1.464680  formula 1.464680  excess over lambda 0.8918
+    rho = 10000   P = 1.6662  argmin L = 1.145684  min J = 1.666363  formula 1.666363  excess over lambda 1.0935
+  rho -> 0 recovers full information (excess -> 0); rho -> inf gives the passive cost w P_passive/2 = 1.6667 exactly: the price of not knowing is a finite EFE excess even with full actuation: OK
+CHECK B3 Monte Carlo of the joint (x, mu) diffusion (20000 paths, rho = 1): E eps 0.9363 vs 0.9355, KL rate 0.1262 vs 0.1257, Var x 0.9363 vs 0.9355: OK
+CHECK B4 no epistemic drive: posterior variance P = 0.7440 and Var(x - mu) = P for every gain L in [0, 3.44] (max dev 5.6e-16); information rate c^2 P/(2 rho) = 0.3720 policy-independent, so ambiguity cannot rank policies: EFE = KL control on the belief: OK
+CHECK B5a self-consistent preferences, full information: the controlled steady state reproduces p~ = N(0, 1/w) at a unique w* = 4.088061 = 2(1 + sqrt(1 + a^2))/sigma^2 = 4.088061: OK
+CHECK B5b rho = 0.1  unique fixed point w* = 1.6675 < 1/P = 3.4765 (preferences cannot be sharper than the posterior), and < full-information w* 4.0881: OK
+CHECK B5b rho = 1    unique fixed point w* = 0.9897 < 1/P = 1.3440 (preferences cannot be sharper than the posterior), and < full-information w* 4.0881: OK
+CHECK B5b rho = 10   unique fixed point w* = 0.6831 < 1/P = 0.7359 (preferences cannot be sharper than the posterior), and < full-information w* 4.0881: OK
+ALL CHECKS PASSED

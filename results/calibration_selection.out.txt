@@ -1,0 +1,6 @@
+CHECK S1 : OK   exact Kelly optimum, 200 worlds x 4 widths: alpha* = beta (max dev 1.4e-07), kappa* = s_post/(s_post - w^2) (max rel dev 5.0e-08), concave in ln V; kappa* = 1.010, 1.053, 1.333, 2.000 for w^2/s_post = 0.01, 0.05, 0.25, 0.5
+CHECK S2 : OK   infinite population, fluctuating common environment: kappa -> 1.053, 1.061, 1.339, 1.369, 2.034, 2.050 vs predicted 1.053, 1.053, 1.333, 1.333, 2.000, 2.000 (max rel dev 0.027)
+CHECK S3 : OK   individual-based (N = 4000, w^2 = 0.25 s_post): kappa from 0.3 kappa* -> 1.319, from 3 kappa* -> 1.361 (kappa* = 1.333)
+CHECK S4 : OK   control, independent environments per individual: kappa -> 393 (infinite pop.) and 169 (individual-based) vs kappa* = 1.333 with a common environment: selection then favours the narrowest internal spread
+CHECK S5 : OK   synchronisation selected: alpha -> 0.9897 (beta = 1) from 0.4, genotype spread 0.063; control Var b = 0: no selection, spread 0.385 (mutation only)
+ALL CHECKS PASSED (92 s)

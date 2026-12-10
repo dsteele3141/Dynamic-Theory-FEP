@@ -1,0 +1,8 @@
+CHECK B1 : OK   scalar, synchronised, kappa in [0.09, 221.48] (|kappa-1| > 0.05 in 193/200): f_mu = -Gamma dF_v'/dmu exactly (max rel err 4.0e-09) under Pi' = Pi_c/S^2; kappa = Pi'/Pi_post equals doc 79's kappa (2e-16); q's covariance does not enter (1e-08)
+CHECK N1a : OK   scalar: against the calibrated F_v the flow runs at rate kappa*Gamma, not Gamma, in all 193 miscalibrated systems (doc 79 C1)
+CHECK B2 : OK   vector, synchronised, uncalibrated: f_mu = (Q_c - Gamma) grad F_v' exactly (max rel err 1.2e-08); Pi' = S^-T Pi_c S^-1 SPD in 100/100; kappa eigenvalues off 1 by > 0.75; |Q_c| up to 2.24
+CHECK N1b : OK   vector: against the calibrated F_v the needed Q' has a symmetric part in 100/100 (min 0.37)
+CHECK B3 : OK   calibrated: Pi' = Pi_post and all kappa eigenvalues = 1 (max dev 2.8e-11), so F_v' = F_v and Eq. 16 is the kappa = 1 case
+CHECK N2 : OK   no synchronisation (H not parallel to G): the flow's b-coefficient is off the direction required by every F_v' by 0.1-59.0 degrees in 100/100; no S, Pi', Q' fits
+CHECK N3 : OK   dim mu = 2 > dim eta = 1: S^T Pi' S has rank 1 < 2 = rank Pi_c, so no model precision reproduces the internal flow
+ALL CHECKS PASSED (1 s)

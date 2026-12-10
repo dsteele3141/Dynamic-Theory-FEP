@@ -1,0 +1,22 @@
+discrete full-information value 4.74414 (Euler step D = 0.05; continuum 4.58273)
+S 1.145683, lambda 0.572842, full-information value S x0^2/2 + lambda T = 4.58273 (x0 = 2.0, T = 4.0)
+CHECK D5 information rate = Var(b) u^2/(2 sigma^2) <= control dissipation E[b^2] u^2/(2 sigma^2) : OK   b(1.0, -1.0) p 0.2: IG/(u^2 D/2s^2) 0.6400 vs Var b 0.6400, E b^2 1.0000  b(1.0, -1.0) p 0.5: IG/(u^2 D/2s^2) 0.9999 vs Var b 1.0000, E b^2 1.0000  b(1.0, -1.0) p 0.8: IG/(u^2 D/2s^2) 0.6400 vs Var b 0.6400, E b^2 1.0000  b(0.5, 1.5) p 0.2: IG/(u^2 D/2s^2) 0.1600 vs Var b 0.1600, E b^2 1.8500  b(0.5, 1.5) p 0.5: IG/(u^2 D/2s^2) 0.2500 vs Var b 0.2500, E b^2 1.2500  b(0.5, 1.5) p 0.8: IG/(u^2 D/2s^2) 0.1600 vs Var b 0.1600, E b^2 0.6500  (equality only for b = +-1 at p = 1/2)
+=== case sign-unknown: b in (1.0, -1.0), p0 = 1/2 ===
+CHECK D0 sign-unknown DP accuracy : OK   known-b edge 4.74648 vs 4.74414 (rel 4.9e-04); MC of optimal policy 5.8796 +- 0.0180 vs DP 5.8470
+CHECK D1 sign-unknown price of not knowing = expected path KL from the full-information optimum : OK   J - V_full = 1.1355 vs E sum (D/2)(1/sigma^2 + s' D)(b u - v*)^2 = 1.1441  (discrete form of the path KL)
+   optimal J 5.8470 (price of not knowing 1.1028); cautious J 11.4065 (+95.1%); u(t=0, x0, p=1/2): optimal 3.018, cautious 0.000
+CHECK D2 sign-unknown probing from the path-form objective : OK   cautious excess 95.1%; |u_opt| 3.018 vs |u_caut| 0.000 at p = 1/2
+CHECK D3 sign-unknown additive epistemic bonus exact only at beta = 0 : OK   beta 0.1: +0.00%  beta 0.3: +0.00%  beta 1.0: +0.01%
+   replacement form: beta 0.00: +95.08%  beta 0.25: +95.07%  beta 0.50: +94.82%  beta 1.00: +93.38%  beta 2.00: +0.54%  beta 4.00: +6.20%
+   best beta 1.657: excess +0.106% (u(0, x0, 1/2) = -2.875 vs optimal 3.018); unit weight beta = 1: +93.38%
+CHECK D4 sign-unknown replacement form: epistemic bonus recovers most of the value of probing, not all : OK   recovered 99.9% of the cautious excess at beta* 1.657; residual +0.106%
+=== case gain-unknown: b in (0.5, 1.5), p0 = 1/2 ===
+CHECK D0 gain-unknown DP accuracy : OK   known-b edge 4.74606 vs 4.74414 (rel 4.0e-04); MC of optimal policy 5.0906 +- 0.0147 vs DP 5.0483
+CHECK D1 gain-unknown price of not knowing = expected path KL from the full-information optimum : OK   J - V_full = 0.3465 vs E sum (D/2)(1/sigma^2 + s' D)(b u - v*)^2 = 0.3219  (discrete form of the path KL)
+   optimal J 5.0483 (price of not knowing 0.3041); cautious J 5.0500 (+0.0%); u(t=0, x0, p=1/2): optimal -1.988, cautious -1.920
+CHECK D2 gain-unknown probing from the path-form objective : OK   cautious excess 0.0%; |u_opt| 1.988 vs |u_caut| 1.920 at p = 1/2
+CHECK D3 gain-unknown additive epistemic bonus exact only at beta = 0 : OK   beta 0.1: +0.00%  beta 0.3: +0.02%  beta 1.0: +0.27%
+   replacement form: beta 0.00: +0.04%  beta 0.25: +0.01%  beta 0.50: +0.03%  beta 1.00: +0.25%  beta 2.00: +1.65%  beta 4.00: +11.31%
+   best beta 0.262: excess +0.008% (u(0, x0, 1/2) = -1.979 vs optimal -1.988); unit weight beta = 1: +0.25%
+CHECK D4 gain-unknown replacement form: epistemic bonus recovers most of the value of probing, not all : OK   recovered 76.1% of the cautious excess at beta* 0.262; residual +0.008%
+ALL CHECKS PASSED  (2475.1 s)

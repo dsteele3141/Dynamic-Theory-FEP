@@ -1,0 +1,7 @@
+CHECK SU1 exact sufficiency (linear): living I(eta;mu,b) 0.805 nats, I_suff 5.6e-16; controls I_suff: flame-like 0.429, mu ignored 0.032, mis-tuned gain 0.015: OK
+CHECK SU2 Q = 0 bilayer: I(eta; boundary) 0.0e+00, I_suff 0.0e+00 -- sufficient but uninformative, so 'informative AND sufficient' is the test: OK
+CHECK SU3 estimator on simulated data (n = 232000): living I_suff 0.0001 (theory 0), flame-like 0.425 (theory 0.429): OK
+CHECK SU4 matched passive wall (lam = 9 = optimal rate at alpha = 1): I_suff flame-like / living: alpha=0.1: 2.2e-01 / -5.4e-14; alpha=1: 5.6e-16 / 5.6e-16; alpha=10: 2.3e-02 / 5.7e-15 -- passes only at the matched alpha; living at all: OK
+      SU5 rows (clock gam, I(eta;mu,b), living I_suff, flame-like I_suff): [(1.0, np.float64(0.5672), np.float64(0.0015), np.float64(0.0018)), (4.0, np.float64(0.3026), np.float64(0.0037), np.float64(0.0264))]
+CHECK SU5 nonlinear (variational mu): living I_suff 0.0015 (x1), 0.0037 (x4 faster), small but > 0; flame-like 0.0018 (x1, near-matched) -> 0.0264 (x4): OK
+ALL CHECKS PASSED

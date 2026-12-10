@@ -1,0 +1,33 @@
+E1 double well W = x^4 - 2x^2, Gamma = 1/2 (dx = 2(x - x^3) dt + dW)
+CHECK E1a Foster-Lyapunov V = 1+x^2: LV <= -V + b with b = 3.562500 (analytic 57/16 = 3.5625) : OK
+CHECK E1a V = exp(W/2): LV/V = (Gam/2)(W'' - W'^2/2) <= -1 for |x| > 1.492 and -> -inf (-88093 at x = 6); sup LV/V = 2.763 (bounded set) : OK
+CHECK E1b Holley-Stroock split: W = W_c + (x^2 - a^2)^2 1{|x|<a}, a^2 = s* = 1.3660, W_c C^1 with W_c'' >= rho = 1.4641, osc = 1.8660; lambda_lb = Gam rho e^-osc = 0.1133 (optimal over s) : OK
+E1c Rayleigh upper bounds: g = x gives 0.6004; g = tanh(cx) best 0.3746 at c = 1.50
+     box +-3.0, n = 601: gap = 0.374346 (zero mode 1.4e-12)
+     box +-3.0, n = 1201: gap = 0.374342 (zero mode 4.2e-12)
+     box +-3.0, n = 2401: gap = 0.374341 (zero mode -5.0e-13)
+     box +-3.5, n = 2801: gap = 0.374341 (zero mode 4.4e-13)
+     box +-4.0, n = 3201: gap = 0.374341 (zero mode 4.6e-12)
+CHECK E1d generator gap 0.3743 (h-refinement error ratio 0.250 ~ 1/4: 2nd order; box change 1.2e-11) lies in [lb 0.1133, ub 0.3746]; lb/gap = 0.303, gap/ub = 0.999 : OK
+     Kramers estimate 2k = 0.3312 (barrier/D = 1 only, so rough); gap/Kramers = 1.13
+E2 CONTROL heavy tails W = ln(1 + x^2) (pi Cauchy): no spectral gap
+     box gaps L = 10, 20, 40, 80: 0.04618, 0.01212, 0.00307, 0.00077
+CHECK E2 control fails as it should: W'' - W'^2/2 = -4.0e-04 at x = 100 (-> 0, no drift to -inf); box gap falls 60x from L = 10 to 80 (double-well gap stable to 3.2e-11) : OK
+CHECK E3 control fails as it should: naive bound Gam*rho_outside = 0.7321 exceeds the true gap 0.3743 (the exp(-osc) factor is needed; Bakry-Emery alone gives nothing, inf W'' = -4) : OK
+E4 2-D nonreversible, W = x1^4 - 2x1^2 + x2^2 + x1 x2/2, Gamma = I, Q = q[[0,1],[-1,0]]
+     q = 1: N = 2993, divergence 7.0e-18, invariance residual 1.3e-16, edges with |j| > s: 278 (mass 1.5e-04), reversible gap (same s') 0.66734, nonreversible min Re gap 1.31632, max |Im| 191.446, Dirichlet-form identity 1.4e-16 (640.5 s)
+     q = 3: N = 2993, divergence 9.3e-18, invariance residual 5.0e-17, edges with |j| > s: 1178 (mass 3.6e-02), reversible gap (same s') 0.66771, nonreversible min Re gap 2.62465, max |Im| 639.939, Dirichlet-form identity 1.7e-16 (390.2 s)
+CHECK E4a stream-function circulation is divergence-free and keeps pi invariant exactly (q = 1, 3) : OK
+CHECK E4b every nonzero eigenvalue has Re(-mu) >= reversible gap: q=1 1.31632 >= 0.66734, q=3 2.62465 >= 0.66771 (Q = 0 gap 0.66734; circulation accelerates by 3.93x at q=3) : OK
+     reversible 2-D gap under refinement h = 0.1, 0.07, 0.05: 0.667343, 0.667014, 0.666857
+CHECK E4c Lyapunov V = exp(W/2) for every Q: LV/V = (Lap W - |grad W|^2/2)/2 <= -1 outside radius 3.61, sup 6.76; the Q term (grad W . Q grad W) vanishes identically; reversible gap converges (0.66686) : OK
+CHECK E4d control fails as it should: a non-divergence-free circulation breaks invariance of pi (residual 2.2e-02 vs < 1e-10) : OK
+E5 doc 61 L5 gyrator: k1 = 1, k2 = 1.5, u = 0.6, gamma = 0.4, T1 = 2, T2 = 0.5
+CHECK E5a overdamped: Helmholtz Q antisymmetric, Q12 = 0.900000 = u(T1-T2)/(gamma(k1+k2)) = 0.900000; exact OU gap lambda_min(K)/gamma = 1.5000 >= reversible gap 1.2654 (independent of T1, T2) : OK
+     chain h = 0.3070, N = 1653: nonreversible gap 1.48140 (exact 1.50000), edges with |j| > s: 69
+     chain h = 0.2046, N = 3655: nonreversible gap 1.49173 (exact 1.50000), edges with |j| > s: 0
+     chain h = 0.1535, N = 6441: nonreversible gap 1.49535 (exact 1.50000), edges with |j| > s: 0
+CHECK E5a discretised gyrator chain's gap -> exact OU gap: errors 1.9e-02, 8.3e-03, 4.7e-03 (independent numerical check of the Helmholtz circulation normalisation) : OK
+CHECK E5b underdamped (noise on momenta only): Re eig(A) min 0.2000 > 0, Kalman rank 4 (hypoelliptic) -> unique Gaussian NESS, exponential convergence at rate 0.2000 (overdamped value 1.5000; gamma = 0.4 is not overdamped) : OK
+CHECK E5c control fails as it should: u = 1.5 > sqrt(k1 k2) gives eig(K) min -0.271 < 0 -> unstable, no NESS : OK
+ALL CHECKS PASSED (1207.3 s)

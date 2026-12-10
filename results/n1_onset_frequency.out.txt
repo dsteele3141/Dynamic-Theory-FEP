@@ -1,0 +1,5 @@
+      Hopf: alpha_c = 5.4413, linear frequency at onset 1.0642
+CHECK N1a exact: det J = (det D + q^2)/det Sigma, omega^2 = det J - (tr J/2)^2 at alpha/alpha_c = 0.8 (q 3.73, omega 1.074), 0.9 (q 9.41, omega 1.105), 0.95 (q 21.19, omega 1.090); with q = 0 the eigenvalues are real (no oscillation predicted): OK
+CHECK N1b estimates from simulated series (Omega = 1e5): (q, tr J, det J) measured vs exact: 0.8: (3.79, -1.304, 1.594) vs (3.73, -1.310, 1.583); 0.9: (9.51, -0.546, 1.296) vs (9.41, -0.551, 1.296); 0.95: (21.59, -0.245, 1.203) vs (21.19, -0.251, 1.203); max rel. error 0.023: OK
+CHECK N1c onset prediction from sub-threshold data: alpha_c / true = 0.999 (exact LNA 1.001), omega_c = 1.072 (exact LNA 1.069) vs limit-cycle frequency at onset 1.064 (+0.8%); controls: q = 0 predicts omega = 0 (-100%), far above onset omega = 0.869 (-19%): OK
+ALL CHECKS PASSED

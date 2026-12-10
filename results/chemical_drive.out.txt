@@ -1,0 +1,31 @@
+A=  0.0 TV(Poisson)=4.84e-15 J=[-0. -0.  0.] Jth=0.0000 sigma=0.0000 J*A=0.0000 var1/Om=1.0000 cov12=-1.71e-13 Q12=0.0000 sigma_LNA=0.0000
+PASS M1: A=0: TV=4.8e-15, max edge imbalance 2.3e-16, J=2.3e-14, sigma=1.5e-16
+A=  1.0 TV(Poisson)=4.27e-15 J=[6.6976 6.6976 6.6976] Jth=6.6976 sigma=6.6976 J*A=6.6976 var1/Om=1.0000 cov12=5.67e-13 Q12=3.3488 sigma_LNA=0.0369
+A=  5.0 TV(Poisson)=9.73e-15 J=[37.3276 37.3276 37.3276] Jth=37.3276 sigma=186.6378 J*A=186.6378 var1/Om=1.0000 cov12=1.36e-12 Q12=18.6638 sigma_LNA=0.8489
+A= 10.0 TV(Poisson)=9.28e-15 J=[102.1123 102.1123 102.1123] Jth=102.1123 sigma=1021.1229 J*A=1021.1229 var1/Om=1.0000 cov12=-6.94e-13 Q12=51.0561 sigma_LNA=3.1693
+A= 20.0 TV(Poisson)=9.23e-15 J=[559.919 559.919 559.919] Jth=559.9190 sigma=11198.3804 J*A=11198.3804 var1/Om=1.0000 cov12=1.31e-12 Q12=279.9595 sigma_LNA=18.6165
+PASS M2 A=1: Poisson TV=4.3e-15; J/Jth-1=1.4e-14; sigma/(J*A)-1=-2.9e-15
+PASS M2 A=5: Poisson TV=9.7e-15; J/Jth-1=1.1e-14; sigma/(J*A)-1=-7.1e-15
+PASS M2 A=10: Poisson TV=9.3e-15; J/Jth-1=7.0e-15; sigma/(J*A)-1=-4.4e-16
+PASS M2 A=20: Poisson TV=9.2e-15; J/Jth-1=8.1e-15; sigma/(J*A)-1=-1.7e-14
+PASS M3 A=0: Q antisym resid 0.0e+00; Q12=0.0000 vs J/2=0.0000
+PASS M3 A=1: Q antisym resid 3.6e-15; Q12=3.3488 vs J/2=3.3488
+PASS M3 A=20: Q antisym resid 0.0e+00; Q12=279.9595 vs J/2=279.9595
+PASS M3 cov: exact covariance = Omega*I = Sigma_LNA (Poisson product)
+M4: ratio sigma_LNA/sigma_exact; analytic (2/3)tanh(A/6)/(Omega*A)
+  Omega= 10 A= 1.0: sigma_exact=    3.349 sigma_LNA=0.0369 ratio=1.101e-02 analytic=1.101e-02
+  Omega= 10 A=20.0: sigma_exact= 5599.190 sigma_LNA=18.6165 ratio=3.325e-03 analytic=3.325e-03
+  Omega= 20 A= 1.0: sigma_exact=    6.698 sigma_LNA=0.0369 ratio=5.505e-03 analytic=5.505e-03
+  Omega= 20 A=20.0: sigma_exact=11198.380 sigma_LNA=18.6165 ratio=1.662e-03 analytic=1.662e-03
+  Omega= 40 A= 1.0: sigma_exact=   13.395 sigma_LNA=0.0369 ratio=2.752e-03 analytic=2.752e-03
+  Omega= 40 A=20.0: sigma_exact=22396.761 sigma_LNA=18.6165 ratio=8.312e-04 analytic=8.312e-04
+PASS M4: Langevin-level EP / exact EP = (2/3)tanh(A/6)/(Omega A) -> 0 as Omega grows
+M5 1-D A= 0.0: Poisson TV=2.0e-15 channel current=0.0000 sigma=0.0000 J*A=0.0000
+PASS M5 control: A=0: no current, sigma=0
+M5 1-D A= 5.0: Poisson TV=2.2e-15 channel current=64.0768 sigma=320.3838 J*A=320.3838
+PASS M5 A=5: d=1 (no Q), Poisson density, but sigma = J*A = 320.38 > 0
+M5 1-D A=20.0: Poisson TV=2.3e-15 channel current=2968.1284 sigma=59362.5685 J*A=59362.5685
+PASS M5 A=20: d=1 (no Q), Poisson density, but sigma = J*A = 59362.57 > 0
+M6 KL(t) at t=0,1,2,4,6: 20.300 -0.000 -0.000 -0.0000 -4.22e-12
+PASS M6: KL to NESS decreases monotonically at A = 20
+ALL CHECKS PASSED (86.4 s)

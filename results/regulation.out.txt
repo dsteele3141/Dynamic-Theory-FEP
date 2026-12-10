@@ -1,0 +1,6 @@
+CHECK R1 : OK   relative precision: Laplace fixed point weights the senses by pi_s/(pi_s+pi_p) (4e-15); steady Kalman-Bucy gain K = P H^T R^-1 with P the Riccati solution, 100 random 3x2 systems (8e-13)
+CHECK R2 : OK   random-walk load in the model: k2 = sqrt(q_d/r) exactly for any leak a (incl. unstable) and q_x, 200 loops, max rel dev 3.3e-15
+CHECK R3 : OK   Kalman controller has a pole at s = 0 (0e+00) and rejects a constant load exactly (|x_ss| <= 2e-16), 200 loops; model without the load leaves offset/d >= 0.376 (control)
+CHECK R4 : OK   action = descent on Laplace F: steady state s = mu = eta* for any load, leak and gains, 200 loops (3e-15), so the NESS mean of eta is the prior preference; controls: no prior preference -> singular (det 3e-14); proportional action -> offset/d >= 0.271
+CHECK R5 : OK   the active-inference loop is driven: sigma in [0.988, 9200.5] k_B per unit time, 200/200 > 0; reciprocal (Le Chatelier) coupling sigma = 0 (2e-14)
+ALL CHECKS PASSED (15 s)

@@ -1,0 +1,5 @@
+CHECK T1 time-antisymmetric action / dt -> entropy production rate as dt -> 0 (5 random systems): OK
+CHECK T2 Q = 0 (detailed balance): time-antisymmetric action = 0 for every dt: OK
+CHECK T3 forward-path term is time-symmetric in expectation (= d): OK
+      (example relative errors at dt = 1e-2, 1e-3, 1e-4, 1e-5: 6.0e-02, 6.1e-03, 6.1e-04, 6.1e-05)
+ALL CHECKS PASSED

@@ -1,0 +1,5 @@
+CHECK C1 Kalman smoother = minimiser of the least-action (minimum-energy) objective; final filter estimate = its last point (1-D and 3-D, 20 cases): OK
+CHECK N1 negative control: action with wrong process noise does not match: OK
+CHECK C2 fixed-noise Kalman gain -> K_inf; estimates converge to Rescorla-Wagner with alpha = K_inf (10 cases): OK
+CHECK C3 Onsager matrix L = Gam - Q: symmetric (reciprocity) iff Q = 0 (20 cases): OK
+ALL CHECKS PASSED

@@ -1,0 +1,20 @@
+PASS S1: A=0: Poisson(mean 600) TV=1.2e-13; per-channel imbalance 5.2e-14
+S2 A=ln11=2.3979: peaks at n=[93, 282]; channel current sum J1=914.9682 (net J1+J2 per edge max 5.0e-14); sigma=2193.9980; J*A=2193.9980
+PASS S2: bimodal; driven (sigma = J*A > 0) while the 1-D Langevin layer has Q = 0 and zero current
+S3 Om= 50: coexistence k3b exact=6.2872 FP=6.2802; at k3b=6.2837: ln(P_high/P_low) exact=-0.014 FP=+0.012
+S3 Om=100: coexistence k3b exact=6.2150 FP=6.2136; at k3b=6.2143: ln(P_high/P_low) exact=-0.004 FP=+0.007
+S3 Om=200: coexistence k3b exact=6.1652 FP=6.1652; at k3b=6.1652: ln(P_high/P_low) exact=-0.000 FP=+0.000
+S3 (report only): first-run hypothesis 'exact and FP favour opposite wells' REFUTED - coexistence points converge
+S3b wells (1,2,3) A=2.398: Delta(25,50,100) = -0.0000 +0.0000 +0.0000; slope=+4.221e-07 vs -dPhi=+3.540e-07
+S3b wells (1,5,10) A=3.035: Delta(25,50,100) = +0.0225 +0.0430 +0.0836; slope=+8.130e-04 vs -dPhi=+8.112e-04
+S3b wells (1,10,40) A=4.050: Delta(25,50,100) = +0.6809 +1.3346 +2.6419; slope=+2.614e-02 vs -dPhi=+2.614e-02
+PASS S3b: Langevin-layer switching-time error = exp(-Om dPhi): negligible for near-balanced wells (control), +2.64 nats at Om=100 for wells (1,10,40)
+S4 k3b= 66.0 A=0.000: R = response/variance = 1.00000
+S4 k3b= 30.0 A=0.788: R = response/variance = 1.00000
+S4 k3b= 12.0 A=1.705: R = response/variance = 1.00000
+S4 k3b=  8.0 A=2.110: R = response/variance = 1.00000
+S4 k3b=  6.0 A=2.398: R = response/variance = 1.00000
+PASS S4: static FDT for a uniform mu_X shift holds at EVERY affinity (1-D identity): the coarse static response is blind to the drive
+S5 Om=30: KL at t=0, 1, 10, 1e3, 2e4: 4.432 0.1122 0.0000 -1.11e-10 -8.57e-10
+PASS S5: KL to NESS decreases monotonically through well-to-well relaxation
+ALL CHECKS PASSED (419.6 s)

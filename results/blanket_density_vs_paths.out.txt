@@ -1,0 +1,7 @@
+CHECK D1 generic local coupling: density blanket fails in 200/200 random systems: OK
+CHECK D2 Q = 0 (gradient flow): local coupling gives an exact density blanket: OK
+CHECK D3 with a density blanket: B[mu,eta] = -Q[mu,a] Pi[a,eta], nonzero in 50/50 (circulation between internal and active states makes coupling non-local): OK
+CHECK P1 generic local coupling: internal and external PATHS conditionally independent given blanket paths (20 systems): OK
+CHECK P2 negative control: internal -> sensory coupling breaks the path blanket: OK
+CHECK P3 stationary start: initial-condition dependence decays along the path (10/10): OK
+ALL CHECKS PASSED

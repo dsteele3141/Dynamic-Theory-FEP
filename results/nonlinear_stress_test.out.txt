@@ -1,0 +1,14 @@
+CHECK N1a linear limit (grid vs Lyapunov): heat 0.74978 vs 0.75000, flow 0.47450 vs 0.47368, 1/Fisher 0.59394 vs V 0.59375: OK
+CHECK N1b nonlinear (double-well s, phi = g tanh s, quartic E): heat from moments 0.43735 = from face currents 0.43600; flow gamma(kappa - kT I) 0.35600 = from currents 0.35595; sigma = l + local (grid err 2.3e-04); chain q 0.4374 >= FEP part gamma(kappa^2/I - kT kappa) 0.3828 >= kT l 0.3560, gap 0.0268 = gamma(kappa - kT I)^2/I: OK
+    kappa = <dF> 3.3899 vs k 2.0; 1/I 0.3172 vs E Var(mu|s) 0.3514 (non-Gaussian: they differ); naive linear transplant gamma kappa(kappa V - kT) = 0.9718
+CHECK N1c 100 random nonlinear sets: Fisher chain q >= FEP part >= kT l holds in 100/100 (moment vs current max err 8.2e-03, relative to the terms gamma<F^2>, gamma kappa); the naive linear transplant (V = E Var(mu|s)) breaks the chain in 94/100 (above q: 94, below kT l: 0); V x I ranges 1.001-2.293 (= 1 only if Gaussian): OK
+CHECK N1d Monte Carlo heat (nonlinear case, 4000 paths, Stratonovich): 0.4406 vs grid 0.4374: OK
+CHECK N2a linear control: exact filter MSE 0.17715, Laplace F-descent MSE 0.17714 (excess -0.00%), <(mu - m_exact)^2>/MSE = 0.0000: identical up to discretisation: OK
+    double well, noise scale 1.00: exact MSE 0.33895, F-descent MSE 0.95252, excess 181.0%, <(mu - m_exact)^2>/MSE 1.805
+    double well, noise scale 0.50: exact MSE 0.12879, F-descent MSE 0.43836, excess 240.4%, <(mu - m_exact)^2>/MSE 2.416
+    double well, noise scale 0.25: exact MSE 0.03586, F-descent MSE 0.06756, excess 88.4%, <(mu - m_exact)^2>/MSE 0.870
+CHECK N2b nonlinear (double well): the Laplace-encoded F-descent is NOT the exact posterior mean (excess MSE > 2% at every noise scale tried): row 4 is exact only in the linear case: OK
+CHECK N3 quadratic surprise, prefer right well: min cost E eps + KL rate = 0.25382 = path free energy lambda 0.25382 (rel 3.7e-05); perturbed policies cost 0.2549-0.2673 > optimum: OK
+CHECK N3 bimodal preference -ln p~, p~ ~ exp(-(x^2-1)^2/0.3): min cost E eps + KL rate = 1.15827 = path free energy lambda 1.15822 (rel 4.6e-05); perturbed policies cost 1.1608-1.1707 > optimum: OK
+CHECK N3 quartic surprise: min cost E eps + KL rate = 0.39769 = path free energy lambda 0.39769 (rel 1.5e-05); perturbed policies cost 0.3989-0.4181 > optimum: OK
+ALL CHECKS PASSED  (1685 s)

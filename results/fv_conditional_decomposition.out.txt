@@ -1,0 +1,7 @@
+CHECK C1 F[q;b] = KL(q||p_ss(.|b)) - ln p_ss(b), 200 discrete : OK max err 8.9e-16
+CHECK C2 E_r F = KL(r||p_ss) + H[r_b], 200 discrete : OK max err 8.9e-16
+CHECK N1 control: blanket surprisal > 0, so F != conditional KL : OK min -ln p(b) = 0.064
+CHECK N2 control: E_r F - KL(r||p_ss) = H[r_b] > 0 : OK min H = 0.089
+CHECK C3a driven OU (Q != 0): F = conditional KL - ln p_ss(b) : OK max err 3.4e-13
+CHECK C3b driven OU (Q != 0): E_r F = KL(r||p_ss) + H[r_b] : OK max err 3.1e-15
+ALL CHECKS PASSED

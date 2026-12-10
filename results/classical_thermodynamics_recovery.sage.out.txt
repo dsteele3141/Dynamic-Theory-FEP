@@ -1,0 +1,47 @@
+======================================================================
+classical_thermodynamics_recovery.sage
+======================================================================
+
+(A) First law at F = 0 (Report Eq 1, p.9)
+  [PASS] dE = dU + P dV - F dx at F = 0 is dQ = dU + P dV
+  [PASS] Layer-1 dU = phi dS + F dq maps to the Gibbs relation dU = T dS - P dV
+  [PASS] mechanical enthalpy U - F q maps to H = U + P V
+  [PASS] mechanical Helmholtz U - phi S maps to A = U - T S
+  [PASS] mechanical Gibbs U - F q - phi S maps to G = U + P V - T S
+
+(B) Second law: the integrating factor is T (ideal gas, explicit)
+  [PASS] dQ = n Cv dT + (nRT/V) dV is INEXACT: dM/dV - dN/dT = -nR/V != 0
+  [PASS] dQ/T is EXACT: d(nCv/T)/dV = d(nR/V)/dT = 0
+  [PASS] S = n Cv ln T + n R ln V has dS = dQ/T
+  [PASS] dS = 0 (Caratheodory's E-conservative = adiabatic) curves are T V^(R/Cv) = const
+  [PASS] Carnot cycle: V3/V4 = V2/V1 on the adiabats, so Qh/Th = Qc/Tc (entropy returns)
+  [PASS] efficiency 1 - Qc/Qh = 1 - Tc/Th
+
+(C) Gibbs relation, Legendre potentials, Maxwell relations (general U(S, V))
+  [PASS] dU = T dS - P dV with T = dU/dS, P = -dU/dV (definition is consistent)
+  [PASS] Maxwell 1: (dT/dV)_S = -(dP/dS)_V
+  [PASS] Maxwell 2: (dT/dP)_S = (dV/dS)_P
+  [PASS] Maxwell 3: (dS/dV)_T = (dP/dT)_V
+  [PASS] Maxwell 4: (dS/dP)_T = -(dV/dT)_P
+  [PASS] H = U + PV: (dH/dS)_P = T, (dH/dP)_S = V (natural variables S, P)
+  [PASS] A = U - TS: (dA/dT)_V = -S, (dA/dV)_T = -P (natural variables T, V)
+  [PASS] G = U + PV - TS: (dG/dT)_P = -S, (dG/dP)_T = V (natural variables T, P)
+
+(D) Stability (Layer-1 Sylvester form, now in S, V)
+  [PASS] C_V = T / U_SS
+  [PASS] kappa_T = U_SS / (V det Hess U)
+  [PASS] so (T, V > 0) Hess U positive definite <=> C_V > 0 and kappa_T > 0 (U_SS > 0, det > 0)
+  [PASS] C_P - C_V = T U_SV^2 / (U_SS det Hess U) >= 0 when stable
+
+(E) Third law (Report pp.23-24): capacities vanish at T = 0
+  [PASS] Debye solid C = a T^3: S(T) = a T^3/3, finite and -> 0 at T = 0
+  [PASS] and C -> 0 at T = 0 (energy capacity vanishes, Report p.24)
+
+(F) CONTROLS
+  [PASS] F != 0: T dS - dU - P dV = -F dx != 0 (the two-variable Gibbs relation fails)
+  [PASS] F != 0: a third variable brings cross Maxwell relations, e.g. (dT/dx)_{S,V} = (dF/dS)_{V,x}
+  [PASS] van der Waals below T_c: (dP/dV)_T > 0 inside the spinodal (kappa_T < 0, unstable)
+  [PASS] and stable above T_c ((dP/dV)_T < 0): stability selects the phase, it is not automatic
+  [PASS] constant heat capacity: S(1) - S(eps) = C0 ln(1/eps) -> oo as eps -> 0 (third law fails classically; needs quantum statistics, as in classical thermodynamics)
+
+All checks passed.

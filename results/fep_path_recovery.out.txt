@@ -1,0 +1,7 @@
+CHECK P0 Lagrangian time-reversal: L(x,-xdot) - L(x,xdot) = xdot.Gamma^-1 Q grad(phi) - dphi/dt (100 random systems, max err 4.4e-16); Q = 0 -> total derivative only (max err 6.7e-16): OK
+CHECK P1 path blanket: L has no eta-mu cross terms (max 0.0e+00); discretised path precision eta(.)-mu(.) block 1.3e-15 (conditionally independent given blanket path); control mu -> s: L cross 5.00, precision 7.5e-06; equal-time Cov(mu, eta | s, a) = 0.0151 != 0: OK
+CHECK P2 I != 0 = free-energy descent: KB innovation K(ydot - c m) = -P dE/dm (sympy); excess path free energy vs gain 0.25K:0.375, 0.5K:0.100, 0.8K:0.011, 0.9K:0.002, 1.0K:-0.000, 1.1K:0.002, 1.25K:0.011, 2.0K:0.118, 4.0K:0.545 (minimum 0 at KB): OK
+CHECK P3 action lowers wall entropy H(s): living 0.111, passive 1.778, wrong sign 1.821: OK
+CHECK P4 entropy production: sigma = tr(Q^T G^-1 Q Sigma^-1) = 6402.11 = path KL rate 6402.11; blanket-only 2153.35 <= sigma; c -> 0: c=0.01: 1.30e-02, 1.15e-02; c=0.1: 1.21e+00, 1.01e+00; c=1: 1.28e+03, 6.50e+02; bilayer 0e+00; noise trade-off eps=0.1: excess F 0.0278, sigma 702.7; eps=0.03: excess F 0.0083, sigma 2180.1; eps=0.01: excess F 0.0028, sigma 6402.1: OK
+CHECK P5 Q = 0: 50/50 random detailed-balance systems with sparse coupling have Q = 0 and Cov(mu, eta | s, a) = 0 (max 7.5e-17): density and path blankets coincide: OK
+ALL CHECKS PASSED

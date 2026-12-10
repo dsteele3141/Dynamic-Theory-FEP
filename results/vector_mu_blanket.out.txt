@@ -1,0 +1,24 @@
+CHECK V1a heat split q = FEP + lag (matrix) : OK   max rel err 9.0e-15 over 2000 sets x 2 Y
+CHECK V1b learning rate l = gamma(trK - kT trV^-1) : OK   max rel err 6.5e-08 (finite difference, 300 sets x 2 Y)
+CHECK V1c gap = gamma tr[(KV-kT)V^-1(KV-kT)^T] >= 0 : OK   max rel err 5.5e-09, negative gaps 0
+CHECK V1d ordering q >= FEP >= kT l : OK   Y=(s,a) 2000/2000, Y=(eta,s,a) 2000/2000; mu learns (l>0): Y=(s,a) 333, Y=(eta,s,a) 317
+CHECK V1b- negative control: Y=s (misses parent a) : OK   formula 0.4108 vs finite difference 0.3296
+Example (doc 59 parameters; mu1 -> s, mu2 -> a, action reads mu1):
+   Y=(s,a)      q 2.6240  FEP -0.3144  lag 2.9383  kT*l -2.1505  gap 1.8361
+   Y=(eta,s,a)  q 2.6240  FEP -0.5096  lag 3.1336  kT*l -2.2991  gap 1.7894
+CHECK V1e Monte Carlo heat : OK   Lyapunov 2.6240, Monte Carlo 2.6262
+CHECK V2a vector mu: exact full-blanket map : OK   max err 2.0e-12 over 2000 random sets
+CHECK V2b negative control: scalar mu (doc 59) : OK   misalignment median 55.3 deg, >0.1 deg in 100%
+CHECK V2c rank-1 G, general K, no action: lags restore rank 2 : OK   max misalignment 8.4e-10 deg (two time constants span the blanket)
+CHECK V2c- negative control: rank-1 G, K = k I (one filter, two copies) : OK   misalignment median 33.4 deg, >0.1 deg in 100%
+CHECK V2d no action: tuned scalar mu gives an exact map : OK   1 tuning direction(s), phi = -0.2450 rad, misalignment 9.0e-15 deg (untuned g=(1,0): 7.56 deg)
+   action h=1.5, gain 0.5: min misalignment on grid 45.51 deg; exact tunings at phi = none
+   action h=1.5, gain 1.0: min misalignment on grid 24.33 deg; exact tunings at phi = none
+   action h=1.5, gain 2.0: min misalignment on grid 0.86 deg; exact tunings at phi = none
+   action h=1.5, gain 3.0: min misalignment on grid 0.04 deg; exact tunings at phi = -0.0330 (2e-14 deg)
+   action h=1.5, gain 4.0: min misalignment on grid 0.09 deg; exact tunings at phi = 0.1883 (2e-14 deg)
+   action h=1.5, gain 6.0: min misalignment on grid 0.10 deg; exact tunings at phi = 0.4576 (1e-14 deg)
+CHECK V2e with action: a scalar map exists only for some gains (tuning is not generic) : OK   gain 1: none (min 24.3 deg); exact tuning found at gain(s) 3.0, 4.0, 6.0; vector mu exact with no tuning (V2a)
+CHECK V3 2 kappa <KL_FEP> = c^T V_b c/(kT c^T K^-1 c) : OK   kappa 0.3772, <KL> 1.1878 (MC 1.1894), 2 kappa <KL> = 0.8961
+   full-blanket posterior variance 0.5704 vs sensory-only 0.6647 (the vector map uses the action channel)
+ALL CHECKS PASSED (65 s)

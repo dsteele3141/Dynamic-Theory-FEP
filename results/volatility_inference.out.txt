@@ -1,0 +1,19 @@
+V1 NIG vs exact grid: max |dlogZ| = 7.11e-14, max rel err E[lambda] = 2.22e-16
+V1 control (diffusion not prop. to lambda): max rel err E[lambda] = 0.165
+CHECK V1 (scale mixture -> exact NIG filter; control fails) : OK
+V2 algebra: forgetting-NIG point update 1.285571428571 vs EWMA rule 1.285571428571
+V2 d=0.02: steady s_pred=0.152; exact mean/lambda=0.998; S2 mean/lambda=1.149; 1+s_pred=1.152
+V2 d=0.1: steady s_pred=0.370; exact mean/lambda=1.006; S2 mean/lambda=1.379; 1+s_pred=1.370
+V2 d=0.3: steady s_pred=0.718; exact mean/lambda=0.991; S2 mean/lambda=1.703; 1+s_pred=1.718
+V2 d=1.0: steady s_pred=1.618; exact mean/lambda=1.004; S2 mean/lambda=2.629; 1+s_pred=2.618
+CHECK V2 (S2 = exact rule in the limit s -> 0; correction factor 1+s_pred) : OK
+V3 mean |K_S3 - K_exact| = [0.00058 0.00115 0.00231 0.00463] ; log-log slope in eta = 0.999
+CHECK V3 (S3 gain with the updated scale is an O(eta) correction) : OK
+V4 eta=0.005: nu=200, excess kurtosis 0.03061 (6/(nu-4) = 0.03061), KL(t||Gauss) = 1.894e-05
+V4 eta=0.01: nu=100, excess kurtosis 0.06250 (6/(nu-4) = 0.06250), KL(t||Gauss) = 7.652e-05
+V4 eta=0.02: nu=50, excess kurtosis 0.13043 (6/(nu-4) = 0.13043), KL(t||Gauss) = 3.123e-04
+V4 eta=0.04: nu=25, excess kurtosis 0.28571 (6/(nu-4) = 0.28571), KL(t||Gauss) = 1.302e-03
+V4 log-log slope of KL in eta = 2.034
+V4 control eta=0.2: KL = 4.685e-02 (vs 1.9e-05 at eta=0.005)
+CHECK V4 (Gaussian law on m holds with KL correction O(eta^2)) : OK
+ALL CHECKS PASSED

@@ -1,0 +1,13 @@
+CHECK C1 : OK   force through the mobility: G = D and KL rate = F'Gamma F/4kT (max err 6.2e-15, 20 random non-diagonal mobilities); Kramers, noise and force on p only: G = D (err 0e+00); control, force on 2 of 3 components: |G - D| = 1.20
+CHECK C2 : OK   E3 discrete gaps reproduced (1.0927, 1.0228, 0.9942, 0.9812; max dev 3e-04); continuum gap from the Riccati ODEs 0.9690 vs Richardson 0.9682; full-actuation value 6.8885 vs extrapolated discrete -ln Z 6.8882
+CHECK C3 : OK   gap rate / (1/4) E|(I-Pi)u*|^2_{D^-1} = 1.00000, 1.00002, 1.00022 (E3 model) and 1.00001, 1.00006, 1.00059 (random 3-D) at D_u = 1e-05, 0.0001, 0.001; slope in D_u 1.0001, 1.0026; decoupled unactuated coordinate: gap rate 0.0e+00 (partial actuation, exact); coupled (E3, D_u = 0.5): 0.332 per unit time
+   rho      P        excess J (%)   excess/P^2   (L_y-L*)/P   excess/price
+    1e-05  0.00316      0.0008     0.47687      1.6652      2.30e-03
+    1e-04  0.00997      0.0082     0.47985      1.6804      7.29e-03
+    1e-03  0.03132      0.0812     0.49120      1.7331      2.34e-02
+    1e-02  0.09704      0.7761     0.52458      1.9061      7.76e-02
+    1e-01  0.28765      6.5248     0.60060      2.5085      2.63e-01
+    1e+00  0.74403     35.9095     0.68834      5.1082      7.80e-01
+    1e+01  1.35890     86.6065     0.68694      21.2336      1.42e+00
+CHECK C4 : OK   O4 excess reproduced (max rel dev 0.03, rounding of O4); excess/P^2 -> c2 = 0.4769 (rho 1e-5; 0.62 % change to 1e-4); c2 = J''k^2/2 with J'' = 1/(2 sqrt(a^2+w sigma^2)) = 0.3459, k = 1.665 gives 0.4795; excess/price ~ P (ratio constant to 0.006); control rho = 1: excess/P^2 = 0.688 (off c2 by 44 %)
+ALL CHECKS PASSED (19 s)

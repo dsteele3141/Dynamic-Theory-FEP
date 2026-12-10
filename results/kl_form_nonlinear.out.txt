@@ -1,0 +1,33 @@
+    b=-0.5 gauss(0,0.3)      Sigma_relax 2.84086  KL_eta 2.84079  KL_mu(discrete) 2.84079  rel 2.2e-05
+    b=-0.5 gauss(0.8,0.2)    Sigma_relax 10.51788  KL_eta 10.51774  KL_mu(discrete) 10.51765  rel 1.3e-05
+    b=-0.5 bimodal           Sigma_relax 2.55522  KL_eta 2.55596  KL_mu(discrete) 2.55516  rel 2.9e-04
+    b=-0.5 Laplace preimage  Sigma_relax 0.26244  KL_eta 0.26243  KL_mu(discrete) 0.26243  rel 2.2e-05
+    b=+0.0 gauss(0,0.3)      Sigma_relax 0.08984  KL_eta 0.08984  KL_mu(discrete) 0.08984  rel 1.6e-05
+    b=+0.0 gauss(0.8,0.2)    Sigma_relax 2.65435  KL_eta 2.65439  KL_mu(discrete) 2.65430  rel 1.2e-05
+    b=+0.0 bimodal           Sigma_relax 2.93943  KL_eta 2.94017  KL_mu(discrete) 2.93936  rel 2.5e-04
+    b=+0.0 Laplace preimage  Sigma_relax 0.17820  KL_eta 0.17820  KL_mu(discrete) 0.17820  rel 2.2e-05
+    b=+0.3 gauss(0,0.3)      Sigma_relax 1.21859  KL_eta 1.21856  KL_mu(discrete) 1.21856  rel 2.2e-05
+    b=+0.3 gauss(0.8,0.2)    Sigma_relax 0.71559  KL_eta 0.71567  KL_mu(discrete) 0.71558  rel 1.0e-04
+    b=+0.3 bimodal           Sigma_relax 5.94931  KL_eta 5.95000  KL_mu(discrete) 5.94917  rel 1.2e-04
+    b=+0.3 Laplace preimage  Sigma_relax 0.48712  KL_eta 0.48711  KL_mu(discrete) 0.48711  rel 2.2e-05
+    b=+0.8 gauss(0,0.3)      Sigma_relax 5.73345  KL_eta 5.73332  KL_mu(discrete) 5.73332  rel 2.2e-05
+    b=+0.8 gauss(0.8,0.2)    Sigma_relax 0.11793  KL_eta 0.11802  KL_mu(discrete) 0.11793  rel 7.4e-04
+    b=+0.8 bimodal           Sigma_relax 13.59938  KL_eta 13.59992  KL_mu(discrete) 13.59908  rel 4.0e-05
+    b=+0.8 Laplace preimage  Sigma_relax 0.09546  KL_eta 0.09546  KL_mu(discrete) 0.09546  rel 2.2e-05
+CHECK C1 nonlinear pull-back theorem: Sigma_relax (time-integrated Schnakenberg EP) = KL[eta_hat_* p_mu || p(eta|b)] in 16 cases (4 blankets x 4 ensembles incl. bimodal and the Laplace preimage), max rel err 7.4e-04 vs eta-grid KL, 2.3e-05 vs discrete KL: OK
+CHECK C2a linear-Gaussian limit: max spread of quantile maps T_b over b = -1,0,1 is 3.0e-07 at kappa = 1 (b-independent: doc 58), 0.195 at kappa = 0.5, 0.276 at kappa = 2: OK
+    control b=-0.5  KL_mu (= Sigma_relax) 0.5108  vs  KL_eta through map exact at b=0: 2.9418  (rel 4.76)
+    control b=-0.5  KL_mu (= Sigma_relax) 1.4763  vs  KL_eta through map exact at b=0: 4.9750  (rel 2.37)
+    control b=+0.0  KL_mu (= Sigma_relax) 0.1908  vs  KL_eta through map exact at b=0: 0.1908  (rel 0.00)
+    control b=+0.0  KL_mu (= Sigma_relax) 0.6763  vs  KL_eta through map exact at b=0: 0.6763  (rel 0.00)
+    control b=+0.3  KL_mu (= Sigma_relax) 0.3060  vs  KL_eta through map exact at b=0: 1.3195  (rel 3.31)
+    control b=+0.3  KL_mu (= Sigma_relax) 0.5035  vs  KL_eta through map exact at b=0: 0.8763  (rel 0.74)
+    control b=+0.8  KL_mu (= Sigma_relax) 1.0100  vs  KL_eta through map exact at b=0: 5.8343  (rel 4.78)
+    control b=+0.8  KL_mu (= Sigma_relax) 0.7275  vs  KL_eta through map exact at b=0: 3.8433  (rel 4.28)
+CHECK C2b CONTROL (identity fails without PB): translation-family internal energy, non-Gaussian posterior: quantile maps spread 0.709 over b, so no b-independent map exists; a map exact at b=0 (rel err 4.3e-05 there) misstates the dissipation elsewhere by up to 478%: OK
+CHECK C3 Laplace/Gaussian belief floor: min_q Gaussian KL[q || p(eta|b)] = 0.047, 0.103, 0.081, 0.024 nats for b = [-0.5, 0.0, 0.3, 0.8] (irreducible excess free energy of a Gaussian-shaped internal ensemble under PB); Gaussian-posterior control -4.7e-10: OK
+CHECK C4a doc 64 model: q/kT - l from currents 0.07996 = gamma kT <I_rel> from the density 0.08016 (exact identity); KL form via log-Sobolev: >= 2 gamma rho <KL_cond> = 0.03886 (rho = min E'' = 2.00, kappa = <E''> = 3.39); efficiency 0.49: OK
+CHECK C4b 30 random convex sets: q/kT - l >= 2 gamma rho <KL_cond> in 30/30 (identity err max 1.3e-02); efficiency (KL bound / exact) 0.32-0.84, median 0.52: OK
+    non-convex control: rho = min E'' in [-2.12, -0.39] (< 0: Bakry-Emery bound unavailable); naive bound 2 gamma kappa <KL> violated in 20/20
+CHECK C4c CONTROL non-convex internal energy: rho < 0 in all 20 sets, so the KL form has no Bakry-Emery constant; the naive transplant rho -> kappa fails in 20/20 (recorded): OK
+ALL CHECKS PASSED (730.7 s)

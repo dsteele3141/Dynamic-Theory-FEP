@@ -1,0 +1,5 @@
+CHECK N1 : OK   fast reader: forces equal -T/2k and 0 in every world (max dev 4.5e-06); R differs (max ratio 81.55)
+CHECK N2 : OK   reader with lag: world 2 with the same two forces, R2 = 1.5 R1 found in 50/50 (max force mismatch 5.6e-16) -> kappa = 1.5 at the same fixed point
+CHECK N3 : OK   rescaling eta leaves the s autocovariance (21 lags) and R unchanged (max rel. dev 7.7e-15); same Var s with different R: N1
+CHECK N4 : OK   contrastive force: kappa at its zero = 1 to 8.2e-06 in 200/200 worlds; one-sided + fixed U: kappa from 0.43 to 99.72
+ALL CHECKS PASSED (50 s)

@@ -1,0 +1,19 @@
+code/lean/GibbsVariationalContinuous.lean:73:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+code/lean/GibbsVariationalContinuous.lean:96:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'DTG.GibbsVariationalContinuous.free_energy_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTG.GibbsVariationalContinuous.gibbs_variational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTG.GibbsVariationalContinuous.gibbs_variational_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

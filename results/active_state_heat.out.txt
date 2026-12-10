@@ -1,0 +1,16 @@
+CHECK H1 local second law sigma_i = l_i + <v_i^2>/Dc_ii (identity, err 7.1e-15), so sigma_i >= l_i for each of eta, s, a, mu; information flows sum to zero (8.9e-16); sum of bath entropy productions 72.209394 = total <v Dc^-1 v> 72.209394: OK
+CHECK H2 doc 59's theorem for the ACTIVE state (heat q_a = 2.2194, sigma_a = q_a/kT_a = 66.5807):
+    Y = mu (a's parent)  V_Y/kT_a 13.509  FEP part 1.2509  lag 0.9685  kT_a l 0.0926 (finite diff 0.0926)  gap 1.1583
+    Y = all others       V_Y/kT_a 11.243  FEP part 1.0243  lag 1.1950  kT_a l 0.0911 (finite diff 0.0911)  gap 0.9332
+  q_a >= rho(V_Y - kT_a) >= kT_a l_Y for both: the action pays at least kT_a x its learning rate about mu, with the same gap formula as perception: OK
+CHECK H3 loop budget (entropy per unit time, k_B = 1):
+    var     sigma_i        l_i      local     | h = 0:  sigma_i      l_i
+    eta      0.0000    -0.4019     0.4019     |          0.0000  -0.5242
+    s        4.5065     0.1518     4.3547     |          1.7917   0.1961
+    a       66.5807     2.7332    63.8476     |          0.0000  -0.0171
+    mu       1.1221    -2.4830     3.6052     |          0.4491   0.3452
+    total   72.2094     0.0000    72.2094     |          2.2408        Var(s) 0.440 vs 0.875 without action
+  a learns about mu (l_a > 0) and pays for it; s learns about eta and a; mu, read by a, LOSES information (l_mu < 0: its noise erases what a copied); eta only loses. h = 0: a produces no entropy: OK
+CHECK H4 2000 random stable sets (h either sign, independent bath temperatures): local laws, zero flow sum, total EP and active-state theorem exact (max err 2.0e-12); flow sign census (l > 0 / l < 0): eta 0/2000, s 1141/859, a 1547/453, mu 674/1326: OK
+CHECK H5 Monte Carlo heats (4000 trajectories, Stratonovich): active 2.2330 vs 2.2194, internal 1.1339 vs 1.1221: OK
+ALL CHECKS PASSED

@@ -1,0 +1,4 @@
+CHECK T1 bistability: threshold energy flux E_c = 0.188; at 1.5 E_c dead (w = 0) and alive (w* = 0.754) both stable, saddle at w = 0.104; at 0.7 E_c only death (start w = 0.9 -> 2e-36): OK
+CHECK T2 origin: dead state absorbing (energy alone: w stays 0); no scaffold: seeds (0.05, 0.2, 0.5) all die; passive equilibrium scaffold s* = 0.909: seeds -> 0.00, 0.00, 0.75 (a seed beyond the separatrix in (g, w) comes alive; starting from g = 0, w = 0.2 is not enough): OK
+CHECK T3 death: alive (power drawn 0.193, gradient 0.506) -> energy cut: gradient 4e-47, functional wall 6e-38 (Donnan-type), structural wall 0.909 persists; energy restored: w = 5e-77 (no revival; hysteresis): OK
+ALL CHECKS PASSED

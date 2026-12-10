@@ -1,0 +1,9 @@
+code/brusselator_sector.py:57: RuntimeWarning: The iteration is not making good progress, as measured by the 
+ improvement from the last ten iterations.
+  z = fsolve(field, z, args=(b, s), xtol=1e-12)
+CHECK R1 equilibrium (alpha = 0; b = 1.5, 3, 6): sigma = 0, Q = 0, eigenvalues real and negative (no oscillation possible): OK
+CHECK R2 linear response: sigma/alpha^2 = 22.541, 23.252, 23.616 at alpha = 0.04, 0.02, 0.01 (-> constant: Onsager regime): OK
+CHECK R3 oscillation needs circulation: |Q_xy| = 0.000, 0.337, 0.619, 1.057, 2.450 at alpha = 0..4; complex eigenvalues only with Q != 0; alpha = 4: stable NESS with damped oscillation (eig -0.964 +- 0.973i): OK
+CHECK R4 Hopf at critical affinity alpha_c = 5.441: at 0.8 alpha_c perturbations die (late amplitude 0e+00); at 1.5 alpha_c a sustained limit cycle (amplitude 2.80, period 7.23, mean entropy production 29.69 > 0): a spontaneous clock: OK
+CHECK R5 correspondence: as alpha -> 0, |Q_xy| = 3.5e-04, 3.5e-03, 3.5e-02 and sigma = 2.4e-05, 2.4e-03, 2.1e-01 -> 0 (Q -> 0 recovers branch 1): OK
+ALL CHECKS PASSED

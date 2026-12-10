@@ -1,0 +1,5 @@
+'DTG.GibbsVariational.free_energy_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTG.GibbsVariational.KL_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTG.GibbsVariational.gibbs_variational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTG.GibbsVariational.gibbs_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTG.GibbsVariational.gibbs_variational_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

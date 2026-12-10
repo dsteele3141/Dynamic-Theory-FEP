@@ -1,0 +1,6 @@
+CHECK L2a nominal, fixed passive damage 0.5, tau = 0.03, 0.1, 0.3, 1, 3, 10, 30: pump power W 2.11, 1.87, 1.67, 1.43, 1.12, 0.76, 0.49 (falls x4.3); excess dissipation 22.24, 12.43, 6.00, 2.70, 1.46, 0.83, 0.50; repaired fraction 0.958 -> 0.990 (does not fall): OK
+CHECK L2b mechanism: relative posterior uncertainty P/Var(eta) 0.692 -> 0.203, monotone: OK
+CHECK L2c robustness, 500 random parameter sets x 13 tau in [0.03, 30]: W falls monotonically in 100%, excess dissipation in 100%, repaired fraction does not fall in 100% (effort <a^2> monotone in only 40%: not the L2 cost measure): OK
+CHECK L2d negative controls: passive W = 0 at every tau (exact); at fixed force variance W is not monotone (0.14, 0.40, 0.89, 1.43, 1.46, 1.08, 0.70): the prediction holds at fixed damage: OK
+CHECK L2e nonlinear (bistable, variational), correlation time x 1/3, 1, 3.3 at fixed passive damage (c = 1.13, 1.00, 0.93; damage 0.631, 0.614, 0.622): pump power W 1.163 +/- 0.018, 0.883 +/- 0.022, 0.554 +/- 0.013 falls; repaired fraction 0.91, 0.93, 0.97: OK
+ALL CHECKS PASSED

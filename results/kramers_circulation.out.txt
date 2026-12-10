@@ -1,0 +1,10 @@
+      q = 0.0, Delta V/eps = 3.0: mean escape time    97.44 +-  2.13   Eyring-Kramers 1/k =    89.24
+      q = 0.0, Delta V/eps = 4.0: mean escape time   267.00 +-  5.77   Eyring-Kramers 1/k =   242.57
+      q = 0.0, Delta V/eps = 5.0: mean escape time   703.28 +- 15.31   Eyring-Kramers 1/k =   659.38
+      q = 2.0, Delta V/eps = 3.0: mean escape time    31.55 +-  0.68   Eyring-Kramers 1/k =    31.07
+      q = 2.0, Delta V/eps = 4.0: mean escape time    84.04 +-  1.86   Eyring-Kramers 1/k =    84.45
+      q = 2.0, Delta V/eps = 5.0: mean escape time   223.55 +-  4.95   Eyring-Kramers 1/k =   229.55
+CHECK K1 Arrhenius slopes 0.247 (q=0), 0.245 (q=2) vs Delta V = 0.25: barrier unchanged by circulation: OK
+CHECK K2 circulation speeds escape via the prefactor: tau(q=2)/tau(q=0) = 0.324, 0.315, 0.318 vs lambda_+(0)/lambda_+(2) = 0.348: OK
+CHECK K3 absolute escape time vs Eyring-Kramers at Delta V/eps = 5.0: tau*k = 1.067 (q=0), 0.974 (q=2): OK
+ALL CHECKS PASSED

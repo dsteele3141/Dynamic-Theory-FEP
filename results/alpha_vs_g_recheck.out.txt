@@ -1,0 +1,6 @@
+CHECK G1 : OK   g-map: q_dot = FEP_g exactly; alpha-map: q_dot = FEP_alpha + lag (max rel. err 2.3e-14); lag/q_dot >= 1.4e-02 in 200/200
+CHECK G2 : OK   q_dot = FEP_g >= FEP_alpha >= T l_s in 200/200 sets
+CHECK G3 : OK   alpha-map: flow not proportional to grad F (min rel. misfit 0.006); g-map: f = -Gamma kappa_g grad F_g to 5.1e-16
+CHECK G4 : OK   |alpha - g| ~ (gamma k)^slope, slopes -1.091..-0.977
+CHECK G5 : OK   full-rank G: fixed-b map residual 6.9e-14; rank-1 G, distinct K: steady-state map 8.1e-13, fixed-b map >= 0.026; control K = k*1: steady-state >= 0.006, fixed-b >= 0.006
+ALL CHECKS PASSED (0 s)

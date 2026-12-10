@@ -1,0 +1,5 @@
+CHECK LA1 linear control (OU): min F - (-ln p(y)) = -1.8e-08; |free-energy mean - least-action path| and |.. - exact posterior mean| <= 3.9e-06: free energy minimisation IS least action: OK
+CHECK LA2 nonlinear (doc 47 noise, 12 windows): F* > -ln p(y) in all (gap = KL: median 0.370, max 0.531 nats); rms(free-energy mean - least-action path)/posterior sd: median 0.211, range 0.132-0.327: approximate least action: OK
+NOTE  LA4 (not a check; weak): the most ambiguous window (largest gap 0.531) has distance 0.231 ; 75th percentile 0.223; corr(gap, distance) = 0.21
+CHECK LA3 small-noise limit: (eps, median gap, median distance/sd) = (1.0, 0.3704, 0.2107), (0.3, 0.1492, 0.1828), (0.1, 0.0491, 0.1091): both fall, least action recovered as noise -> 0: OK
+ALL CHECKS PASSED

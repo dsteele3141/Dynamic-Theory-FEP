@@ -1,0 +1,16 @@
+'DTG.CompositeCaratheodory.composite_additive_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTG.CompositeCaratheodory.additive_form_implies_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTG.CompositeCaratheodory.composite_product_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTG.CompositeCaratheodory.moving_temperature_ratio_universal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DTG.CompositeCaratheodory.planck_einstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTG.CompositeCaratheodory.temperature_vanishes_at_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTG.CompositeCaratheodory.heat_over_moving_temperature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTG.CompositeCaratheodory.joint_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTG.CompositeCaratheodory.composite_additive_form_v2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTG.CompositeCaratheodory.additive_form_implies_v2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTG.CompositeCaratheodory.hypotheses_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DTG.CompositeCaratheodory.covariance_implies_temp_independence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

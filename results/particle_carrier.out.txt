@@ -1,0 +1,15 @@
+   trajectory 1 done (139 s)
+   trajectory 2 done (297 s)
+   trajectory 3 done (432 s)
+   trajectory 4 done (534 s)
+   time-averaged |posterior-mean error| vs the exact grid filter (4 paths x 2 replicates, T = 10):
+   N        birth-death   feedback force   uncoupled   (EKF/Gaussian closure: 0.4651)
+     100    0.1331        0.0578           0.6063      FPF mean control intensity r<K^2> = 0.501
+     400    0.0547        0.0291           0.6313      FPF mean control intensity r<K^2> = 0.475
+    1600    0.0305        0.0180           0.6349      FPF mean control intensity r<K^2> = 0.481
+    6400    0.0151        0.0147           0.6301      FPF mean control intensity r<K^2> = 0.492
+CHECK P1 birth-death (replicator) carrier converges to the exact filter at the Monte Carlo rate : OK   slope -0.51 in N (Monte Carlo: -1/2); error 0.1331 -> 0.0151
+CHECK P2 feedback-force carrier (no weights, no births) converges to the exact filter : OK   slope -0.33 in N; error 0.0578 -> 0.0147
+CHECK P3 both carriers beat the Gaussian closure above a modest N : OK   EKF error 0.4651; birth-death below it from N = 100, feedback from N = 100
+CHECK P4 control: an uncoupled population does not converge : OK   slope 0.01; error 0.6301 at N = 6400
+ALL CHECKS PASSED  (534.3 s)

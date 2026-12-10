@@ -1,0 +1,56 @@
+=== G1  posterior = unique global minimiser of F over densities
+  linear sensor h=x, y=0.1, r=0.5:  -ln Z = 0.699709, F[post] = 0.699709
+CHECK G1 F[post] = -ln Z  (linear sensor h=x, y=0.1)                 : OK  err 2.2e-16
+CHECK G1 F[q]-F[post] = KL(q||post), 300 random q (linear senso)     : OK  max err 7.1e-15, min gap 0.0702 > 0
+  nonlinear sensor h=x^2, y=1.0, r=0.1:  -ln Z = 0.806709, F[post] = 0.806709
+CHECK G1 F[post] = -ln Z  (nonlinear sensor h=x^2, )                 : OK  err 2.2e-16
+CHECK G1 F[q]-F[post] = KL(q||post), 300 random q (nonlinear se)     : OK  max err 1.4e-14, min gap 0.0341 > 0
+=== G2  Fisher-Rao gradient flow of F;  G3  replicator of E ln lik for unit time = Bayes
+  linear sensor h=x, y=0.1, r=0.5: F(tau=0) = 0.84708 -> F(14) = 0.69970865, -ln Z = 0.69970865; KL(q_14||post) = 2.5e-12
+CHECK G2 F strictly decreasing along FR flow (linear senso)          : OK  
+CHECK G2 dF/dtau = -Var_q(dF/dq)  (linear senso)                     : OK  rel err 1.1e-05
+CHECK G2 path = tempering prior*lik^(1-e^-tau), tau=.5,1,3 (linear senso) : OK  max rel err 2.4e-12
+CHECK G2 closed form from random start (linear senso)                : OK  rel err 6.5e-10, observed order 4.00 (RK4 = 4: error is integration, not model)
+CHECK G2 converges to exact posterior (linear senso)                 : OK  
+CHECK G3 FR flow of E ln lik for tau=1 = exact Bayes (linear senso)  : OK  rel err 1.4e-13
+  nonlinear sensor h=x^2, y=1.0, r=0.1: F(tau=0) = 1.61461 -> F(14) = 0.80670884, -ln Z = 0.80670884; KL(q_14||post) = 5.9e-11
+CHECK G2 F strictly decreasing along FR flow (nonlinear se)          : OK  
+CHECK G2 dF/dtau = -Var_q(dF/dq)  (nonlinear se)                     : OK  rel err 9.4e-05
+CHECK G2 path = tempering prior*lik^(1-e^-tau), tau=.5,1,3 (nonlinear se) : OK  max rel err 5.8e-11
+CHECK G2 closed form from random start (nonlinear se)                : OK  rel err 1.3e-07, observed order 4.02 (RK4 = 4: error is integration, not model)
+CHECK G2 converges to exact posterior (nonlinear se)                 : OK  
+CHECK G3 FR flow of E ln lik for tau=1 = exact Bayes (nonlinear se)  : OK  rel err 2.8e-10
+=== G4  Wasserstein gradient flow of F; best Gaussian has a F gap
+  linear sensor h=x, y=0.1, r=0.5: F 0.84708 -> 0.699709 (-ln Z 0.699709), KL(q_T||post) = -8.5e-12, Fisher-dissipation rel err (median) 4.00e-03
+CHECK G4 F decreasing along W2 flow (linear senso)                   : OK  
+CHECK G4 dF/dtau = -relative Fisher information (linear senso)       : OK  median rel err 4.0e-03 (time-step + grid)
+CHECK G4 W2 flow converges to posterior (linear senso)               : OK  KL -8.5e-12
+  best Gaussian: m = 0.076, s = 0.608, F gap = min KL(N||post) = 0.2718 nats
+CHECK G4 Gaussian family cannot reach F_min (linear senso)           : OK  gap 0.272 nats
+  nonlinear sensor h=x^2, y=1.0, r=0.1: F 1.61461 -> 0.806709 (-ln Z 0.806709), KL(q_T||post) = -9.6e-15, Fisher-dissipation rel err (median) 1.67e-02
+CHECK G4 F decreasing along W2 flow (nonlinear se)                   : OK  
+CHECK G4 dF/dtau = -relative Fisher information (nonlinear se)       : OK  median rel err 1.7e-02 (time-step + grid)
+CHECK G4 W2 flow converges to posterior (nonlinear se)               : OK  KL -9.6e-15
+  best Gaussian: m = -0.969, s = 0.142, F gap = min KL(N||post) = 0.7137 nats
+CHECK G4 Gaussian family cannot reach F_min (nonlinear se)           : OK  gap 0.714 nats
+CHECK G4 symmetric bimodal posterior: Gaussian gap ~ ln 2            : OK  0.714 vs 0.693
+=== G5  full nonlinear filter: Bayes steps replaced by the FR F-flow
+  double well dx = 2(x-x^3)dt + dW, dy = x dt + sqrt(0.5) dV; 6 trajectories x 3000 steps
+  exact Bayes filter MSE 0.3957
+  FR F-flow, relaxation tau =  0.25 per step (beta = 0.2212): MSE 0.4823  (excess +21.9%)
+  FR F-flow, relaxation tau =  0.50 per step (beta = 0.3935): MSE 0.4309  (excess +8.9%)
+  FR F-flow, relaxation tau =  1.00 per step (beta = 0.6321): MSE 0.4049  (excess +2.3%)
+  FR F-flow, relaxation tau =  2.00 per step (beta = 0.8647): MSE 0.3966  (excess +0.2%)
+  FR F-flow, relaxation tau =  4.00 per step (beta = 0.9817): MSE 0.3957  (excess +0.0%)
+  FR F-flow, relaxation tau = 12.00 per step (beta = 1.0000): MSE 0.3957  (excess -0.0%)
+CHECK G5 FR F-flow (tau=12) reproduces exact filter densities        : OK  max rel density diff 6.8e-06
+CHECK G5 FR F-flow (tau=12) MSE = exact MSE                          : OK  
+CHECK G5 finite tau: tempered filter, excess MSE falls as tau grows  : OK  
+=== G6  prediction step geometry: W2 gradient flow of KL + KL-neutral circulation
+CHECK G6 dKL/dt = -E[grad ln(q/pss)' D grad ln(q/pss)], 500 random NESS : OK  max rel err 3.6e-15
+CHECK G6 circulation Q contributes exactly 0 to dKL/dt               : OK  max rel 8.4e-16
+  Q=0  : KL(t=0.5) = 0.8219, KL(t=1) = 0.2414, KL(t=3) = 0.00459
+  Q=1.5: KL(t=0.5) = 0.8805, KL(t=1) = 0.4297, KL(t=3) = 0.01198
+CHECK G6 KL monotone in both cases (H-theorem)                       : OK  
+CHECK G6 circulation changes the path (not a pure gradient flow)     : OK  path separation 0.084 at t=3
+ALL CHECKS PASSED  (1502 s)

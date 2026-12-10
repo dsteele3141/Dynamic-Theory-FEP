@@ -1,0 +1,6 @@
+CHECK O1 Einstein relation: e^{-U/kT} is the zero-current state for every U iff D = mu kT (symbolic); CONTROL D = 2 mu kT gives e^{-U/2kT}, a wrong temperature: OK
+CHECK O2 Green-Kubo: int <v(t)v(0)> dt = kT (G + B)^{-1} = kT mu (3-D, 10 cases, max error 8.3e-16): OK
+CHECK O3 Onsager-Casimir: mu(B) = mu(-B)^T exactly, mu not symmetric for B != 0; velocity covariance kT/m for any B and <v.Bv> = 0: an odd-field antisymmetric part does no work and is not a drive: OK
+CHECK O4 fluctuation-dissipation: R(t) = -(1/kT) dC/dt for all t, 10 random 3-D cases (5 with a magnetic field), max residual 1.0e-15: OK
+CHECK O5 CONTROL: a rotational force eps J x keeps the density Boltzmann but breaks the FDT, violation ~ eps^1.00 (0 at eps = 0), and does work 2 gamma eps^2/k > 0: the FDT detects the drive; the magnetic field (O3-O4) does not violate it: OK
+ALL CHECKS PASSED

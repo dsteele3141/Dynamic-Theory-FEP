@@ -1,0 +1,21 @@
+CHECK B1 linear-Gaussian control : OK   r<K^2> = P^2/r = 2 P Idot along the filter (max rel dev 6.5e-04); Poincare constant = Var (max rel dev 2.5e-04)
+   reference grid filters done (72 s)
+   Cov identity rel err on the 241-point grid: median 5.7e-03, 90% 1.0e-02, max 1.2e-02 (281/320 within 1e-2)
+   12 worst samples, max rel err at grid refinement x1 / x4 / x16: 1.2e-02 / 3.0e-03 / 7.6e-04
+CHECK B2 exact identities and two-sided bound on the double-well posterior : OK   <K> = Var/r in 320/320; r<K^2> = Cov(h,phi): worst residual 1.2e-02 -> 7.6e-04 under 16x refinement (quadrature, not physics); 2 Var Idot <= r<K^2> <= 2 C_P Idot in 320/320; r<K^2>/(2 Var Idot) in [1.214, 1.737], r<K^2>/(2 C_P Idot) in [0.678, 0.976]
+   B3 candidate claims (within 5%): r<K^2> = Idot in 11/320 samples; r<K^2>/(2 sigma^2) = Idot in 4/320 samples
+CHECK B3 candidate identities with the information rate alone are NOT identities : OK   (recorded as refuted: the intensity carries the posterior spread, r<K^2> = 2 Var Idot x shape factor)
+   time averages along the exact posterior: Duncan rate Idot 0.447, 2 Var Idot 0.466, r<K^2> 0.647
+   B4 exact time-average r<K^2> along the exact posterior: 0.647 (doc 72 recorded 0.48-0.50 from the KDE carrier on other paths; same-path carrier values in part A)
+   N = 6400  KDE, dt=0.005         |mean error| 0.0182   carrier r<K^2> 0.641   (646 s)
+   N = 6400  KDE, dt=0.00125       |mean error| 0.0116   carrier r<K^2> 0.631   (872 s)
+   N = 6400  oracle, dt=0.005      |mean error| 0.0150   carrier r<K^2> 0.664   (971 s)
+   N = 6400  oracle, dt=0.00125    |mean error| 0.0094   carrier r<K^2> 0.660   (1157 s)
+   N = 6400  KDE bw/2, dt=0.005    |mean error| 0.0210   carrier r<K^2> 0.801   (1231 s)
+   exact grid Bayes at dt = 0.005 vs fine reference: 0.0009
+   exact grid Bayes at dt = 0.00125 vs fine reference: 0.0001
+   oracle gain, dt=0.00125, N = 400: 0.0219 (1269 s)
+   oracle gain, dt=0.00125, N = 1600: 0.0129 (1322 s)
+   floor decomposition at N = 6400: baseline 0.0182; oracle gain removes 0.0032, smaller step removes 0.0066, both 0.0088; half bandwidth: 0.0210
+CHECK A1 floor decomposition and oracle-gain convergence : OK   oracle-gain carrier at dt = 0.00125: errors 0.0219, 0.0129, 0.0094, slope -0.30 in N
+ALL CHECKS PASSED (1321.6 s)

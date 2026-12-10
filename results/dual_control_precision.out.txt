@@ -1,0 +1,18 @@
+CHECK X1 certainty equivalence with policy-dependent precision : OK   joint (L,v) optimum: max |L - sigma^2 S| 2.7e-08, v vs 1-D 1.8e-08; kappa = 0 -> v* = 50 (bound)
+   kappa 0.01: L* 1.145683 (sigma^2 S 1.145683), v* 7.9383, P 0.3026, I 1.3524 nats/time
+   kappa 0.03: L* 1.145683 (sigma^2 S 1.145683), v* 3.0084, P 0.4302, I 0.8622 nats/time
+   kappa 0.10: L* 1.145683 (sigma^2 S 1.145683), v* 0.5820, P 0.6277, I 0.4965 nats/time
+CHECK X2 information rate I = Pi P/2 = sigma^2/(2P) + a : OK   identity err 1.1e-16; sampled filter I_Delta/Delta err 1.07e-05 at Delta=0.01, order 2.00/2.00
+CHECK X3 value of information dJ*/dI = -S^2 P^2 : OK   v=0.5: -0.53870 vs -0.53870  v=2.0: -0.30996 vs -0.30996  v=8.0: -0.11945 vs -0.11945
+CHECK X4 -H[Q(o)] + Amb = -I(x;o); states-form ambiguity diverges, outcomes form converges : OK   identity err 5.0e-16; ambiguity-rate difference (v=1 vs 4) 4.58, 45.81, 458.15 at Delta 0.1/0.01/0.001; outcomes-form difference 0.4035, 0.4052, 0.4052 -> -(I1-I4) = 0.4052
+Attention optima at kappa = 0.03 (physical v* = 3.0084, P 0.4302, J 0.94544):
+   states-form EFE, Delta=1     v 17.8556  P 0.2149  excess physical cost 0.30413 (32.2%)
+   states-form EFE, Delta=0.1   v 50.0000  P 0.1343  excess physical cost 1.21552 (128.6%)
+   states-form EFE, Delta=0.01  v 50.0000  P 0.1343  excess physical cost 1.21552 (128.6%)
+   epistemic bonus beta=0.1     v 4.5218  P 0.3747  excess physical cost 0.00896 (0.9%)
+   epistemic bonus beta=1       v 50.0000  P 0.1343  excess physical cost 1.21552 (128.6%)
+CHECK X5 FEP epistemic terms over-attend relative to the physical optimum : OK   all alternatives choose v > v*; states-form EFE at Delta=0.01 hits the bound v = 50
+CHECK X5b epistemic bonus exact only at beta = 0 : OK   v*(beta) = 3.008, 3.134, 3.265, 3.401, 3.542, 3.690 for beta = 0..0.05
+CHECK X5c epistemic term replacing the uncertainty price: exact at beta = S^2 P*^2 : OK   beta* = 0.2429 -> v 3.008401 vs v* 3.008400; beta = 1 -> v 50.0000; S P ranges 0.852 (v=0) .. 0.493 (v*) .. 0.154 (v=50), so S P* = 1 is unreachable here
+CHECK X6 Monte Carlo at (L*, v*) : OK   J (without attention cost) closed form 0.85519, Monte Carlo 0.85354
+ALL CHECKS PASSED (70 s)

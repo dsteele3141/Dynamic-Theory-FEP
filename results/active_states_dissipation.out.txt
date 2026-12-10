@@ -1,0 +1,10 @@
+CHECK A1 blanket in flow (f_mu sees mu, s only; eta not acted on); |Q| = 1.48; Var(s): action 0.440 < none 0.875 < wrong sign 2.072: OK
+CHECK A2 theorem with action (h = 1.5), qdot = 1.1221:
+        Y = (s): kV/kT 1.2152; FEP part 0.6457 + lag 0.4764; l closed 0.531341 = finite-diff 0.531341; FEP part - kT l = 0.1144 = gamma(kV-kT)^2/V; qdot >= FEP part >= kT l
+        Y = (s,a): kV/kT 0.5629; FEP part -1.3112 + lag 2.4333; l closed -2.329199 = finite-diff -2.329199; FEP part - kT l = 1.0180 = gamma(kV-kT)^2/V; qdot >= FEP part >= kT l
+        Y = (s): l > 0 (mu learns about what it senses); Y = (s,a): l < 0 (action writes mu into a): OK
+CHECK A3 sweep 2000 stable sets with action (h either sign, random kT): identities and gap formula exact (err 1.2e-13) for Y = s and Y = (s,a); qdot >= FEP part >= kT l in every case; l_s > 0 in 1299/2000, l_(s,a) < 0 in 1414/2000; median share of heat (Y = s): FEP 0.49, info 0.24: OK
+CHECK A4 Monte Carlo heat (4000 trajectories): 1.1250 vs analytic 1.1221: OK
+CHECK A5 sensory posterior p(eta|s): kappa 0.5783, <KL_FEP> 1.0507 (MC 1.0489), 2 kappa <KL> = kV_s/kT = 1.2152; full-blanket map (s,a), regression angle: h=0.0: 7.56 deg, h=0.5: 57.1 deg, h=1.5: 34.6 deg, h=3.0: 14.1 deg -> a scalar mu has no exact map for a 2-D blanket, with or without action: OK
+CHECK A6 doc 58 R2 model (qdot 1.4639, FEP 1.1635, info 0.8384): FEP - info = gamma(kV-kT)^2/V = 0.3251 exactly -> R2e proved: OK
+ALL CHECKS PASSED

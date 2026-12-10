@@ -1,0 +1,13 @@
+N bath = 968, M = 50.0, rho = 0.5, dt = 0.003; 12 copies x 1500.0 t.u. equilibrium, 12 x 1500.0 pulled (f = 0.5); wall 1927 s
+FAIL G1: bath kurtosis 1.802 (start) -> 3.066 (interacting); ideal-gas control 1.949
+FAIL G2: emergent kT (bath) = 1.2740; tracer M<V^2>/3 = 1.3370 (ratio 1.0494)
+D = 0.09585 +/- 0.00493 (MSD slope, lags 20-60); gamma = kT/(M D) = 0.2658 (1/gamma = 3.76)
+pulled: drift <V_rel,x> = 0.03036 +/- 0.00301 (transverse +0.03494); mu = 0.0607; kT during pull = 1.2960 (heating +1.725%)
+FAIL G3: Einstein D/(mu kT) = 1.2179 +/- 0.1118 (stat.)
+FAIL G4: displacement kurtosis at lag 10/gamma = 37.6: 3.312 (n = 1404)
+  VACF(t=  1.88) = +0.5040   exp(-gamma t) = 0.6065
+  VACF(t=  3.76) = +0.3205   exp(-gamma t) = 0.3679
+  VACF(t=  7.52) = +0.1427   exp(-gamma t) = 0.1353
+  VACF(t= 11.29) = +0.0771   exp(-gamma t) = 0.0498
+  Green-Kubo D = int VACF/3 (to 80) = 0.09658; implied Langevin noise 2*gamma*M*kT = 33.8685
+SOME CHECKS FAILED (2015 s)

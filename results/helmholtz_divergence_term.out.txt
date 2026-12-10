@@ -1,0 +1,5 @@
+CHECK H1 full form stationary, state-dependent Q and Gamma : OK 0
+CHECK H2 short form stationary, constant Q and Gamma : OK 0
+CHECK N1 control: short form fails for state-dependent Q, Gamma : OK 
+CHECK N2 control: divergence term with wrong sign fails : OK 
+ALL CHECKS PASSED

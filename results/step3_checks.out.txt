@@ -1,0 +1,10 @@
+CHECK W1 : OK   calibrated: rho_1..5 = 0 (1e-16), normalised innovation variance 1 (2e-16), 200 filters
+CHECK W2 : OK   wrong gain: believed volatility too low -> rho_1 in [0.006, 0.406] > 0; too high -> rho_1 in [-0.294, -0.004] < 0 (control for W1)
+CHECK W3 : OK   right gain, wrong confidence (q', r') = c (q, r): white (1e-16) but normalised variance = 1/c = kappa (4e-16): whiteness tests the gain, the normalised variance reads kappa
+CHECK W4 : OK   simulation (2e5 steps; calibrated, too low, too high, scaled x3) matches analytic rho_1 (max dev 0.003) and normalised variance (max rel dev 0.004)
+CHECK C1 : OK   constant Q leaves p_ss = N(0, Pi^-1) unchanged (2e-14), 200 systems of dim 2-4
+CHECK C2 : OK   dC/dtau(0) = Q - Gamma exactly (5e-14): Q is the time asymmetry of the cross-correlations; control Q = 0 symmetric (3e-15)
+CHECK C3 : OK   rotation in one well: complex spectrum in 153/200 random systems and in every isotropic 2-D one (Im lambda = q p, 4e-16); control Q = 0 real (0e+00)
+CHECK N1 : OK   each unit has a path blanket and so does the collective (blanket {s1, a1, a2}, internal {mu1, s2, mu2}): internal-external path precision exactly 0 at both levels, 100 systems
+CHECK N2 : OK   control: s2 also senses eta -> units keep their blankets (0) but the grouping {mu1, s2, mu2} fails (block >= 8.5e-04); with s2 in the collective blanket it holds again (0)
+ALL CHECKS PASSED (1.3 s)

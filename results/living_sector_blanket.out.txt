@@ -1,0 +1,10 @@
+CHECK L1 blanket structure of the flow: f_mu indep of eta, f_eta indep of mu, f_s indep of mu, f_a indep of eta; senses (df_mu/ds = -32.00) and repairs its own wall (df_s/da = 1); oracle control violates it (df_a/deta = -40): OK
+CHECK L2 circulation: living |Q| = 2.321 != 0; driven non-inferring (I = 0) |Q| = 1.414 != 0; passive bilayer |Q| = 0.0e+00 (equilibrium): OK
+CHECK L3 exact inference (I != 0): Var(eta - m) = 0.200000 = P = 0.200000; error orthogonal to s, a, mu (max |cov| = 2.2e-16); mis-tuned gain 0.5K: Var = 0.2400 > P, max |cov| = 0.149: OK
+CHECK L4 path-form variational free energy, excess over -ln p(blanket path): I != 0: -6.9e-17 (minimised); mis-tuned: 0.1000; I = 0 (prior only): 3.195: OK
+CHECK L5 self-maintenance: Var(s) passive 2.0500 -> with inference-guided repair 0.0727 (oracle bound 0.0545); maintenance effort <a^2> = 3.048 > 0; wrong-sign repair 2.2327 > passive: OK
+CHECK L6 density blanket fails under circulation: Cov(mu, eta | s, a) = 0.0133 != 0; path blanket exact (mu is a noise-free functional of the (s, a) path, by construction; doc 15 P1): OK
+CHECK L7 correspondence c -> 0: c=0.001: |Q|=7.1e-04, K=1.0e-02, <a^2>=4.8e-12; c=0.01: |Q|=7.1e-03, K=1.0e-01, <a^2>=4.8e-08; c=0.1: |Q|=6.8e-02, K=9.5e-01, <a^2>=4.3e-04; c=1: |Q|=9.5e-01, K=3.6e+00, <a^2>=6.1e-01 -> equilibrium branch: OK
+CHECK L8 simulation (400 trajectories): Var(eta - m) 0.2011 vs 0.2000; Var(s) living 0.0719 vs 0.0727; passive 2.0349 vs 2.0500 (all within 5%): OK
+matplotlib not available: figure skipped
+ALL CHECKS PASSED

@@ -1,0 +1,6 @@
+CHECK CG1 bath noise obeys fluctuation-dissipation <xi(t) xi(0)> = kT K(t): OK
+CHECK CG2 non-relativistic particle -> Boltzmann at bath temperature: <p^2> = 0.498, kappa<x^2> = 0.494 (kT = 0.5): OK
+CHECK CG3 relativistic (DT u4=0) particle -> Juttner, not Maxwell: <p^2> = 0.904 (Juttner 0.907, Maxwell 0.500); <E> = 1.3141 (Juttner 1.3143); max speed 0.9936 < c: OK
+CHECK CG4 correspondence: Juttner <p^2> -> Maxwell kT as kT/mc^2 -> 0: OK
+CHECK N1 particle tracks the environment's temperature (bath kT = 1.2: <p^2> = 1.177): OK
+ALL CHECKS PASSED

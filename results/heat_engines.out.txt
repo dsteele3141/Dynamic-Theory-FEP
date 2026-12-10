@@ -1,0 +1,6 @@
+CHECK E1 Clausius inequality: sum dQ/T_res = 0 for reversible cycles, < 0 when heat crosses a finite temperature gap (20 + 20 random ideal-gas cycles); the gas entropy returns in both: OK
+CHECK E2 Carnot's theorem: Stirling with ideal regenerator eta = 1 - Tc/Th exactly (symbolic); without it eta = 0.297 < 0.500 (600/300 K, V2/V1 = 3): OK
+CHECK E3 Kelvin = Clausius: a super-Carnot engine (eta = 0.55-0.7 > 0.5) driving a reversible refrigerator moves heat cold -> hot with no work and lowers the reservoirs' entropy (CONTROL); at eta = Carnot dS = 0: OK
+CHECK E4 Curzon-Ahlborn: maximum power of an endoreversible engine at eta = 1 - sqrt(Tc/Th) exactly, for any conductances (symbolic); power = 0 at the Carnot efficiency: OK
+CHECK N1 CONTROL: entropy production > 0 at maximum power and = 0 (with zero power) at the Carnot efficiency, 20 random (Tc/Th, K_h, K_c): finite power needs dissipation: OK
+ALL CHECKS PASSED

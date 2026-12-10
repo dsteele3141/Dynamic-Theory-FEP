@@ -1,0 +1,5 @@
+CHECK G1 Q antisymmetric; Q = 0 and entropy production = 0 iff T1 = T2: OK
+CHECK G2 circulation exactly linear in the temperature difference: OK
+CHECK G3 entropy production = c (T1-T2)^2/(T1 T2): OK
+CHECK G4 closed forms Q12 = (u/2)(T1-T2), c = k u^2/2 (30 random (k, u)): OK
+ALL CHECKS PASSED

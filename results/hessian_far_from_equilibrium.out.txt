@@ -1,0 +1,8 @@
+CHECK H1 Hess F_neq = kT*diag(1/p_i) (Fisher at actual p): OK
+CHECK H2 stationary precision = Pi for any antisymmetric Q (d = 2,3,5; 12 cases): OK
+CHECK H3 entropy production = 0 iff Q = 0, > 0 otherwise: OK
+CHECK N1 negative control (symmetric perturbation changes precision): OK
+CHECK H4 Q=0: kT*Pi = Hess E (recovers DT's energy Hessian): OK
+CHECK H5 Fisher info of N(mu,Sigma) w.r.t. mean = precision: OK
+CHECK H6 diag(+f) (+) (-h), h > 0, has signature (1, n) for n = 1..4: OK
+ALL CHECKS PASSED
