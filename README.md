@@ -18,6 +18,13 @@ will be fixed then.
 | `results/` | the output of each run, `<name>.out.txt` |
 | `MANIFEST.txt` | every file with its SHA-256 and the number of checks its last run passed |
 
+**Web pages** (`webpages/`, served at
+<https://dsteele3141.github.io/Dynamic-Theory-FEP/webpages/>): the paper and the Supplemental
+Material as web pages, every equation linked to its code here (tag `v1`); a code map; and an
+Explainer that ties each step of the paper to the Supplemental Material and the code, at three
+reading levels, with a list of known corrections at the top. Technical terms link to Wikipedia or
+to a short note. Generated; text CC BY 4.0.
+
 ## Dependency
 
 This repository builds on the code of the companion paper,
