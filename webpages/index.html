@@ -56,13 +56,26 @@ main,article,section,p,li,td{overflow-wrap:anywhere}mjx-container[display="true"
 table{max-width:100%}
 .eqcode{display:block;margin:-.2em 0 .9em;text-align:right;font:12.5px/1.5 Inter,system-ui,sans-serif;color:#5b6b6d}
 .eqcode a{white-space:nowrap}.eqcode code{font-size:11.5px}
-a.equp{font:12px Inter,system-ui,sans-serif;white-space:nowrap;margin-left:.3em}</style></head>
+a.equp{font:12px Inter,system-ui,sans-serif;white-space:nowrap;margin-left:.3em}
+.fop h2{margin-top:2.2rem}.fop .lede{font-size:1.08em}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.4rem 0;font:14px/1.35 Inter,system-ui,sans-serif}
+.chain a,.chain div{display:block;border:1px solid var(--rule);border-radius:6px;padding:.7rem .75rem;color:var(--ink);text-decoration:none;position:relative;background:var(--bg)}
+.chain a:hover{border-color:var(--ac)}.chain .core{border:2px solid var(--ac)}
+.chain b{display:block;margin-bottom:.25rem}.chain span{color:var(--mut);font-size:12.5px}
+.chain>*:not(:last-child)::after{content:"→";position:absolute;right:-.55rem;top:40%;color:var(--ac);font-weight:600}
+.prow{border-top:1px solid var(--rule);padding:.8rem 0}.prow h4{margin:0 0 .2rem;font-size:1.02em}
+.prow p{margin:.2rem 0}.st{font:12px Inter,system-ui,sans-serif;border:1px solid var(--rule);border-radius:10px;padding:.05rem .5rem;margin-left:.4rem;color:var(--mut);white-space:nowrap}
+.st.ok{border-color:#1a7f37;color:#1a7f37}.plinks a{margin-right:.9rem;font:14px Inter,system-ui,sans-serif}
+.notthis{border-left:3px solid var(--rule);padding:.2rem 0 .2rem .9rem;color:var(--mut)}
+@media(max-width:700px){.chain{grid-template-columns:1fr}.chain>*:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-1.05rem}}
+</style></head>
 <body><nav class="bridge" aria-label="Levels: paper, supplement, explainer, code"><a href="index.html" class="here" aria-current="page"><b>Home</b><span>four levels, linked both ways</span></a><a href="manuscript.html"><b>Paper</b><span>the submitted version, as a web page</span></a><a href="supplement.html"><b>Supplement</b><span>each step and its code</span></a><a href="explainer.html"><b>Explainer</b><span>three reading levels</span></a><a href="code.html"><b>Code map</b><span>each file, up to the paper</span></a></nav>
 <main>
 <header class="ttl">
 <h1>Recovery of the free energy principle from physics</h1>
 <p class="lede">One piece of work at four levels: the paper, its <a class="nt" href="explainer.html#k-supplemental-material" title="The companion document supplies derivations, checks and references to the code supporting the paper.">Supplemental Material</a>, an Explainer, and the code. Each level summarises the one below it, and every link runs both ways: down, from a statement to everything that backs it (one to many), and up, from a check to the sentence it supports (many to one).</p>
 </header>
+<p class="lede">This paper is the central step of a larger programme, <a href="fop.html"><b>Foundations of Physiology</b></a>: from one physical theory, through <a class="nt" href="explainer.html#k-inference" title="In the driven sector, synchronisation of conditional means through the fixed-blanket internal response, together with adaptive restoration of κ. A fixed transducer does not infer.">inference</a>, to physiology.</p>
 <ul class="levels">
 <li><a href="manuscript.html"><b>The paper</b></a> (submitted to <a class="nt" href="explainer.html#k-preprints-org" title="Preprints.org is a platform for posting research manuscripts before journal peer review is complete.">Preprints.org</a>, December 2026), as a web page: the argument, without code. Under every heading, links lead down to the Explainer cards, the Supplement’s sections and steps and the code; under every numbered equation, to the check behind it.</li>
 <li><a href="supplement.html"><b>Supplemental Material</b></a>: each step of the recovery with its <a class="nt" href="explainer.html#k-release-tag" title="A tag gives a name to a particular saved revision of the code.">tag</a> (T, B, Q, I, P), and a code index. Tags lead down to the code map; headings lead up to the paper; <i>explained ↗</i> opens the card.</li>

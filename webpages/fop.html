@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foundations of Physiology: the Dynamic Theory papers</title>
+<meta name="description" content="Foundations of Physiology: how the Dynamic Theory papers lead from one physical theory, through non-equilibrium thermodynamics and inference, to chemistry and physiology.">
+<link rel="canonical" href="https://dsteele3141.github.io/Dynamic-Theory-FEP/webpages/fop.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Dynamic Theory: the free energy principle">
+<meta property="og:title" content="Foundations of Physiology: the Dynamic Theory papers"><meta property="og:description" content="Foundations of Physiology: how the Dynamic Theory papers lead from one physical theory, through non-equilibrium thermodynamics and inference, to chemistry and physiology.">
+<meta property="og:url" content="https://dsteele3141.github.io/Dynamic-Theory-FEP/webpages/fop.html"><meta name="claude:search" content="Overview of a research programme, Foundations of Physiology: how physiology emerges from inorganic physics. It places each Dynamic Theory paper in a chain from physics through non-equilibrium thermodynamics and inference to chemistry and physiology, with each paper&#x27;s status and links to its explainer site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8ecec);--mut:light-dark(#4a5258,#a9b4b6);--ac:light-dark(#0b5d63,#5fc1c8);--field:light-dark(#e6f1f1,#12272a);--rule:light-dark(#d5dcdd,#2a3a3d);--warn:light-dark(#fff4e0,#2b2214)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Libre Caslon Text',Georgia,serif;overflow-x:clip}
+main{max-width:48rem;margin:0 auto;padding:1rem 1.2rem 4rem}main.wide{max-width:76rem}
+a{color:var(--ac)}code{font-size:.86em;overflow-wrap:anywhere}
+h1,h2,h3{font-weight:400;line-height:1.2}h1{font-size:1.9rem;margin:1.4rem 0 .4rem}
+section.level1>h1{font-size:1.45rem;margin:2.4rem 0 .5rem;border-top:1px solid var(--rule);padding-top:1rem}
+section.level2>h2{font-size:1.15rem;margin:1.6rem 0 .4rem}
+.secno{color:var(--ac);margin-right:.2em}
+.ttl .meta,.how,.cov{font:14.5px/1.5 Inter,system-ui,sans-serif;color:var(--mut)}
+.lede{font-size:1.15rem}
+.abstract{background:var(--field);padding:.6rem 1rem;border-radius:6px;margin:1rem 0}.abstract p{display:inline}
+.errata{border:1px solid #d9a63a;background:var(--warn);padding:.5em 1em;border-radius:6px;margin:1em 0;font:15px/1.5 Inter,system-ui,sans-serif}.errata summary{cursor:pointer}
+.down{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font:13px/1.5 Inter,system-ui,sans-serif;background:var(--field);border-radius:6px;padding:.45rem .7rem;margin:.2rem 0 1rem}
+.down b{color:var(--ac);font-weight:600;margin-right:.2rem}
+a.tag{font:600 .8em Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+a.exl{font:600 11px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;margin-left:.3em}
+a.flag{font:600 12px Inter,system-ui,sans-serif;color:#9a5b00;text-decoration:none;white-space:nowrap;background:var(--warn);border-radius:3px;padding:0 .3em}
+:target{scroll-margin-top:1rem}section:target>h1,section:target>h2,tr:target{background:var(--field)}
+table{border-collapse:collapse;width:100%;font:14px/1.45 Inter,system-ui,sans-serif;margin:1rem 0}
+th,td{border-bottom:1px solid var(--rule);padding:.35rem .5rem;vertical-align:top;text-align:left}
+tr.g th{font:400 1.1rem 'Libre Caslon Text',Georgia,serif;color:var(--ac);padding-top:1.2rem}
+caption{caption-side:top;text-align:left;color:var(--mut);padding-bottom:.4rem}
+.scroll{overflow-x:auto}figure{margin:1.5rem 0}figure img{max-width:100%;height:auto;background:#fff}figcaption{font-size:.9em;color:var(--mut)}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden}
+#refs{font-size:.9em}.mut{color:var(--mut);font-size:.9em}
+.levels li{margin:.5em 0}
+.bars{font:14px/1.3 Inter,system-ui,sans-serif;margin:1rem 0}
+.bar{display:grid;grid-template-columns:11rem minmax(0,1fr) 5.5rem;gap:.2rem .7rem;align-items:center;padding:.25rem 0}
+.bl{font-weight:600}.bt{background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),var(--rule) calc(20% - 1px) 20%);height:14px;border-radius:2px}
+.bf{display:block;height:14px;background:var(--ac);border-radius:0 4px 4px 0}.bv{text-align:right;font-variant-numeric:tabular-nums}
+.bn{grid-column:2/4;color:var(--mut);font-size:12.5px}
+.recip svg{width:100%;max-width:640px;height:auto}.recip .box{fill:var(--field);stroke:var(--rule)}.recip .box.acc{stroke:var(--ac);stroke-width:2}
+.recip text{fill:var(--ink)}.recip .sm{font-size:12px;fill:var(--mut)}.recip .ln{fill:none;stroke:var(--ac);stroke-width:2}.recip svg a:hover .box{stroke:var(--ac);stroke-width:2}.recip svg a{cursor:pointer}
+.codemap td:first-child{white-space:nowrap}
+@media(max-width:600px){.bar{grid-template-columns:7rem minmax(0,1fr) 4.5rem}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0}.stack tr.g{display:block}}
+footer{color:var(--mut);font:13px Inter,system-ui,sans-serif;border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem}
+.bridge{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--rule,#d5dcdd);background:var(--bg,#fff);font:14px/1.35 Inter,system-ui,sans-serif}
+.bridge a{display:block;padding:.55rem .8rem;text-decoration:none;color:inherit;border-right:1px solid var(--rule,#d5dcdd)}
+.bridge a:last-child{border-right:0}.bridge a.here{background:var(--field,#e6f1f1)}
+.bridge b{display:block;color:var(--ac,#0b5d63);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:700px){.bridge{grid-template-columns:repeat(3,minmax(0,1fr))}.bridge span{display:none}.bridge a{padding:.45rem .5rem;border-bottom:1px solid var(--rule,#d5dcdd)}}
+html,body{max-width:100%;overflow-x:hidden}img,svg,video{max-width:100%;height:auto}
+main,article,section,p,li,td{overflow-wrap:anywhere}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+table{max-width:100%}
+.eqcode{display:block;margin:-.2em 0 .9em;text-align:right;font:12.5px/1.5 Inter,system-ui,sans-serif;color:#5b6b6d}
+.eqcode a{white-space:nowrap}.eqcode code{font-size:11.5px}
+a.equp{font:12px Inter,system-ui,sans-serif;white-space:nowrap;margin-left:.3em}
+.fop h2{margin-top:2.2rem}.fop .lede{font-size:1.08em}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.4rem 0;font:14px/1.35 Inter,system-ui,sans-serif}
+.chain a,.chain div{display:block;border:1px solid var(--rule);border-radius:6px;padding:.7rem .75rem;color:var(--ink);text-decoration:none;position:relative;background:var(--bg)}
+.chain a:hover{border-color:var(--ac)}.chain .core{border:2px solid var(--ac)}
+.chain b{display:block;margin-bottom:.25rem}.chain span{color:var(--mut);font-size:12.5px}
+.chain>*:not(:last-child)::after{content:"→";position:absolute;right:-.55rem;top:40%;color:var(--ac);font-weight:600}
+.prow{border-top:1px solid var(--rule);padding:.8rem 0}.prow h4{margin:0 0 .2rem;font-size:1.02em}
+.prow p{margin:.2rem 0}.st{font:12px Inter,system-ui,sans-serif;border:1px solid var(--rule);border-radius:10px;padding:.05rem .5rem;margin-left:.4rem;color:var(--mut);white-space:nowrap}
+.st.ok{border-color:#1a7f37;color:#1a7f37}.plinks a{margin-right:.9rem;font:14px Inter,system-ui,sans-serif}
+.notthis{border-left:3px solid var(--rule);padding:.2rem 0 .2rem .9rem;color:var(--mut)}
+@media(max-width:700px){.chain{grid-template-columns:1fr}.chain>*:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-1.05rem}}
+</style></head>
+<body><nav class="bridge" aria-label="Levels: paper, supplement, explainer, code"><a href="index.html"><b>Home</b><span>four levels, linked both ways</span></a><a href="manuscript.html"><b>Paper</b><span>the submitted version, as a web page</span></a><a href="supplement.html"><b>Supplement</b><span>each step and its code</span></a><a href="explainer.html"><b>Explainer</b><span>three reading levels</span></a><a href="code.html"><b>Code map</b><span>each file, up to the paper</span></a></nav>
+<main>
+<article class="fop">
+<header class="ttl">
+<h1>Foundations of Physiology</h1>
+<p class="lede">How does physiology emerge, without a seam, from the physics of non-living matter? Schrödinger asked this in <a href="https://en.wikipedia.org/wiki/What_Is_Life%3F"><i>What is Life?</i></a> (1944). The Dynamic Theory papers are one attempt at an answer, built step by step and checked by machine.</p>
+<p class="mut">The central paper, <a href="index.html"><b>Recovery of the free energy principle from physics</b></a>, has its home on this site: paper, supplement, explainer and code.</p>
+</header>
+<nav class="chain" aria-label="The Foundations of Physiology chain"><a href="#stage-base"><b>Physics</b><span>one theory recovers gravity, the particles and their forces</span></a><a class="core" href="#stage-core"><b>Non-equilibrium thermodynamics</b><span>a sector of the same theory, in which inference is a physical process</span></a><a href="#stage-bridge"><b>Chemistry</b><span>molecules, reaction rates, drugs</span></a><a href="#stage-physiology"><b>Physiology</b><span>homeostasis, and illness as its partial failure</span></a></nav>
+<h2>The argument in four steps</h2>
+<ol>
+<li><b>Start from one physical theory.</b> To follow physiology down to physics, the physics has to be a single theory, not a patchwork. Dynamic Theory, from Pharis Williams’ work (<a href="https://inis.iaea.org/records/ssjjw-96c02">Los Alamos report LA-8370-MS, 1980</a>, and later papers), starts from three laws grounded in thermodynamics and a five-dimensional space of space, time and mass.</li>
+<li><b>Show that it recovers the physics we already trust.</b> With one restriction switched on (mass held fixed along the fifth coordinate), the theory gives general relativity, the Standard Model, special relativity and electromagnetism as sectors. This establishes that such a theory exists, and the experiments that support those sectors support it too. These papers are a foundation to build on; they do not aim to replace or outdo the established theories.</li>
+<li><b>Find inference inside the physics.</b> The same theory contains non-equilibrium thermodynamics as a sector. There, a system that keeps itself away from equilibrium behaves as if it infers the state of its surroundings: the free energy principle is recovered from physics, not added to it. This is the step that matters most: inference becomes something matter does, not a metaphor applied to it.</li>
+<li><b>Build up through chemistry to physiology.</b> Later papers carry this through chemistry (molecules, reaction rates, drug action) to medical physiology, where each regulated variable is held by a homeostat, and medical illnesses are partial failures of homeostasis.</li>
+</ol>
+<h2>What the evidence is, and what it is not</h2>
+<p>The evidence for Dynamic Theory here is recovery: each accepted sector comes out of the same starting point, and each sector already has its experimental support. What favours this theory for the purpose of physiology is that thermodynamics far from equilibrium is part of it, with inference inside it.</p>
+<p class="notthis">The papers do not argue from uniqueness, mathematical beauty or “naturalness”. Relaxing the restriction gives some new, modest predictions; they are interesting, but they are not the point. This is not a bid to win at theoretical physics: it is the groundwork for physiology.</p>
+<p>Every step is checked by code: Lean proofs for the logic, and Python and SageMath scripts for the calculations. Each paper has its own public repository, and its own Explainer that turns the checked code into plain statements at three reading levels.</p>
+<h2>The papers</h2>
+<p class="mut">Explainers are added here as each preprint is posted.</p>
+<h3 id="stage-base">1. A physical theory that recovers accepted physics</h3><div class="prow" id="p-grsm"><h4>Recovery of the gravitational and particle sectors in Dynamic Theory<span class="st ok">Preprint posted</span></h4><p>General relativity and the Standard Model’s particle content recovered as sectors, with the mass coordinate held fixed (u⁴ = 0).</p><p class="plinks"><a href="https://dsteele3141.github.io/Dynamic-Theory-GR-SM/webpages/explainer.html">Explainer</a><a href="https://dsteele3141.github.io/Dynamic-Theory-GR-SM/webpages/">Site</a><a href="https://doi.org/10.20944/preprints202611.0932.v2">Preprint</a></p></div><div class="prow" id="p-ym"><h4>The Standard Model sector of Dynamic Theory beyond tree level<span class="st ok">Preprint posted</span></h4><p>The Standard Model’s interactions beyond tree level, including machine-checked exponential clustering on the lattice at strong coupling.</p><p class="plinks"><a href="https://dsteele3141.github.io/Dynamic-Theory-YM/webpages/overview.html">Explainer</a><a href="https://dsteele3141.github.io/Dynamic-Theory-YM/webpages/">Site</a><a href="https://doi.org/10.20944/preprints202612.0774.v2">Preprint</a></p></div><div class="prow" id="p-srem"><h4>Special relativity, electromagnetism and Newtonian mechanics<span class="st">In preparation</span></h4><p>The mechanical route: special relativity, Maxwell’s equations and Newton recovered.</p><p class="plinks mut">Explainer to follow when the preprint is posted.</p></div><h3 id="stage-core">2. Non-equilibrium thermodynamics, where inference lives</h3><div class="prow" id="p-fep"><h4>Recovery of the free energy principle from physics (Paper A)<span class="st ok">Submitted to Preprints.org</span></h4><p>Non-equilibrium thermodynamics as a sector of the same theory, and inference inside it: free energy minimisation recovered, not postulated.</p><p class="plinks"><a href="explainer.html">Explainer</a><a href="index.html">Site</a><a href="manuscript.html">Paper</a></p></div><h3 id="stage-bridge">3. Chemistry, the bridge</h3><div class="prow" id="p-a2"><h4>Biochemistry (Paper A2)<span class="st">Planned</span></h4><p>Where the driving forces of Paper A come from: molecules to reaction rates.</p><p class="plinks mut">Explainer to follow when the preprint is posted.</p></div><div class="prow" id="p-a3"><h4>The physical chemistry of medicine (Paper A3)<span class="st">Planned</span></h4><p>From molecular structure to how drugs act.</p><p class="plinks mut">Explainer to follow when the preprint is posted.</p></div><h3 id="stage-physiology">4. Medical physiology</h3><div class="prow" id="p-b"><h4>Physiology and the free energy principle (Paper B)<span class="st">In preparation</span></h4><p>One homeostat, an estimator with feedback, run through physiology; medical illnesses as partial failures of homeostasis.</p><p class="plinks mut">Explainer to follow when the preprint is posted.</p></div><h3 id="stage-side">Also in the programme</h3><div class="prow" id="p-bplus"><h4>A probabilistic world and its Bayesian observers<span class="st">Drafted</span></h4><p>Wave-function collapse as Bayesian updating on a physical record.</p><p class="plinks mut">Explainer to follow when the preprint is posted.</p></div>
+</article>
+<footer>© 2026 Douglas Steele. Text CC BY 4.0. Built 14 December 2026 from the LaTeX sources of the submitted version and the code at tag v1 (commit 1f8d731); the submitted PDFs are the version of record.</footer>
+</main></body></html>
