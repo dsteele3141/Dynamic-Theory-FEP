@@ -9,10 +9,12 @@ repository-code: "https://github.com/dsteele3141/Dynamic-Theory-FEP"
 license: MIT
 preferred-citation:
   type: article
-  title: "Recovery of the free energy principle from physics"
+  title: "Recovery of the Free Energy Principle from Physics"
   authors:
     - family-names: Steele
       given-names: Douglas
       orcid: "https://orcid.org/0000-0002-9822-8753"
+  journal: "Preprints.org"
   year: 2026
-  notes: "Manuscript."
+  doi: "10.20944/preprints202612.1696.v1"
+  url: "https://doi.org/10.20944/preprints202612.1696.v1"

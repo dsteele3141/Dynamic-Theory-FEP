@@ -1,6 +1,6 @@
 # Dynamic-Theory-FEP
 
-Code for the paper **"Recovery of the free energy principle from physics"** (D. Steele, 2026; manuscript). Every derivation in the paper and its Supplemental Material is checked by a script or proof
+Code for the paper **"Recovery of the free energy principle from physics"** (D. Steele, Preprints.org (2026), https://doi.org/10.20944/preprints202612.1696.v1). Every derivation in the paper and its Supplemental Material is checked by a script or proof
 in this repository. The Supplemental Material's code index (Table "Code index") maps each step, by tag,
 to the files here and to the number of checks each run performs.
 
