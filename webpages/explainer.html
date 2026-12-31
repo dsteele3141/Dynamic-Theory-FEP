@@ -656,5 +656,4 @@ const mb=[...document.querySelectorAll('.rsw button')];
 function setRm(v){document.body.dataset.rm=v;mb.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===v)));try{localStorage.setItem('fep-rm',v)}catch(e){};rClose();}
 mb.forEach(b=>b.addEventListener('click',()=>setRm(b.dataset.m)));
 try{const v=localStorage.getItem('fep-rm');if(v&&['off','key','all'].includes(v))setRm(v)}catch(e){}}</script>
-<script src="https://dsteele3141.github.io/assets/ask-claude.js" defer></script>
 </body></html>
